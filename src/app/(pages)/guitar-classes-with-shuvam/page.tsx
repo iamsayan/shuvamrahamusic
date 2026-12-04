@@ -200,7 +200,7 @@ export default async function Page() {
           ],
         }}
       />
-      <div className="bg-background text-foreground">
+      <div className="text-foreground">
         {/* =======================================================================
           1. HERO SECTION
           ======================================================================= */}
@@ -394,7 +394,7 @@ export default async function Page() {
           2. STUDENT RESULTS
           ======================================================================= */}
         <section
-          className="bg-background relative w-full overflow-x-clip py-12 md:py-16"
+          className="relative w-full overflow-x-clip py-12 md:py-16"
           id="results"
         >
           <div className="absolute top-0 left-1/2 z-20 h-px w-full max-w-[80%] -translate-x-1/2 bg-linear-to-r from-transparent via-white/10 to-transparent md:max-w-4xl" />
@@ -466,7 +466,7 @@ export default async function Page() {
           3. PROGRAM OVERVIEW
           ======================================================================= */}
         <section
-          className="bg-background relative w-full overflow-x-clip pb-16 md:pb-24"
+          className="relative w-full overflow-x-clip pb-16 md:pb-24"
           id="overview"
         >
           <div className="site-container relative z-10">
@@ -488,7 +488,7 @@ export default async function Page() {
           4. WHAT YOU ACHIEVE (Static transformation dashboard)
           ======================================================================= */}
         <section
-          className="bg-background relative w-full overflow-x-clip pb-12 md:pb-16"
+          className="relative w-full overflow-x-clip pb-12 md:pb-16"
           id="achieve"
         >
           <div className="pointer-events-none absolute inset-0 z-0 overflow-visible">
@@ -783,7 +783,7 @@ export default async function Page() {
           5. PRICING SECTION
           ======================================================================= */}
         <section
-          className="bg-background relative w-full overflow-visible border-t border-cyan-500/10 py-12 md:py-16"
+          className="relative w-full overflow-visible border-t border-cyan-500/10 py-12 md:py-16"
           id="pricing"
         >
           <div className="site-container relative z-10">
@@ -817,7 +817,7 @@ export default async function Page() {
           6. REVIEWS (Google Reviews Infinite CSS Marquee)
           ======================================================================= */}
         <section
-          className="bg-background relative w-full overflow-hidden border-t border-amber-500/10 py-16 md:py-24"
+          className="relative w-full overflow-hidden border-t border-amber-500/10 py-16 md:py-24"
           id="reviews"
         >
           <div className="pointer-events-none absolute inset-0 z-0">
@@ -850,7 +850,7 @@ export default async function Page() {
           7. FAQ SECTION
           ======================================================================= */}
         <section
-          className="bg-background relative w-full border-t border-indigo-500/10 py-16 md:py-24"
+          className="relative w-full border-t border-indigo-500/10 py-16 md:py-24"
           id="faq"
         >
           <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">

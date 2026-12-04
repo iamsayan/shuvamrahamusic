@@ -99,7 +99,7 @@ export default function PageLayout({
       : 'items-start text-left';
 
   return (
-    <div className="bg-background text-foreground relative flex w-full flex-1 flex-col pt-24 pb-24">
+    <div className="text-foreground relative flex w-full flex-1 flex-col pt-24 pb-24">
       {/* Floating Instrument Accents */}
       {/* <div className="animate-float-1 pointer-events-none absolute top-1/3 left-8 hidden opacity-20 xl:block">
         <LuMusic className="text-cyan-400 size-8" />

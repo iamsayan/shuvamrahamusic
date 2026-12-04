@@ -7,6 +7,7 @@ import { Outfit } from 'next/font/google';
 import Providers from '@/app/providers';
 import Footer from '@/components/footer';
 import Header from '@/components/header';
+import MusicBackdrop from '@/components/music-backdrop';
 import UTMTracker from '@/components/utm-tracker';
 import WhatsappButton from '@/components/whatsapp-button';
 import { getPricingPlans, getSettings } from '@/lib/data';
@@ -169,6 +170,7 @@ export default async function RootLayout({
         </>
       )}
       <body className="bg-background text-foreground overflow-x-hidden antialiased">
+        <MusicBackdrop />
         <Providers
           settingsPromise={settings}
           pricingPlansPromise={pricingPlans}

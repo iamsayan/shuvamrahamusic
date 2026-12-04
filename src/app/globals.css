@@ -347,6 +347,9 @@
   --animate-blob-1: blob-bounce 20s infinite ease-in-out;
   --animate-blob-2: blob-bounce 25s infinite ease-in-out 2s reverse;
   --animate-blob-3: blob-bounce 22s infinite ease-in-out 4s;
+
+  /* Site-wide guitar string strum (see MusicBackdrop) */
+  --animate-string-strum: string-strum 10s ease-in-out infinite;
 }
 
 /* ==========================================================================
@@ -396,6 +399,24 @@
   }
   100% {
     transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes string-strum {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  18% {
+    transform: translateX(500%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(500%);
+    opacity: 0;
   }
 }
 
