@@ -66,7 +66,7 @@ export default function VideosGalleryClient({
       <div className="space-y-10">
         {/* Format Selector: Videos vs Shorts */}
         <div className="flex justify-center">
-          <div className="flex gap-2 rounded-full border border-white/10 bg-[#07070F]/80 p-1.5 backdrop-blur-md">
+          <div className="bg-surface-card/80 flex gap-2 rounded-full border border-white/10 p-1.5 backdrop-blur-md">
             <button
               onClick={() => handleFormatChange('Video')}
               className={`flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-black tracking-wider uppercase transition-all duration-300 ${
@@ -128,7 +128,10 @@ export default function VideosGalleryClient({
                   <div className="relative aspect-video w-full overflow-hidden bg-gray-900">
                     <YouTubeFacade videoId={video.video_id} />
                     {video.category && (
-                      <span className="absolute top-3 right-3 z-20 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 text-[8px] font-bold tracking-widest text-cyan-400 uppercase backdrop-blur-md">
+                      <span
+                        data-theme="dark"
+                        className="absolute top-3 right-3 z-20 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 text-[8px] font-bold tracking-widest text-cyan-400 uppercase backdrop-blur-md"
+                      >
                         {video.category}
                       </span>
                     )}
@@ -174,7 +177,10 @@ export default function VideosGalleryClient({
                   <div className="relative aspect-9/16 w-full overflow-hidden bg-gray-900">
                     <YouTubeFacade videoId={video.video_id} />
                     {video.category && (
-                      <span className="absolute top-3 right-3 z-20 rounded-full border border-white/10 bg-black/60 px-2 py-1 text-[8px] font-bold tracking-widest text-cyan-400 uppercase backdrop-blur-md">
+                      <span
+                        data-theme="dark"
+                        className="absolute top-3 right-3 z-20 rounded-full border border-white/10 bg-black/60 px-2 py-1 text-[8px] font-bold tracking-widest text-cyan-400 uppercase backdrop-blur-md"
+                      >
                         {video.category}
                       </span>
                     )}
@@ -211,7 +217,7 @@ export default function VideosGalleryClient({
         )}
 
         {/* Channel Promotion CTA Box */}
-        <div className="group/card relative overflow-hidden rounded-4xl border border-white/10 bg-[#07070F]/85 p-8 shadow-2xl backdrop-blur-3xl transition-all duration-500 hover:border-cyan-500/20 sm:p-12">
+        <div className="group/card bg-surface-card/85 relative overflow-hidden rounded-4xl border border-white/10 p-8 shadow-2xl backdrop-blur-3xl transition-all duration-500 hover:border-cyan-500/20 sm:p-12">
           {/* Glowing Top Accent Strip */}
           <div className="absolute top-0 left-0 h-1 w-full bg-linear-to-r from-cyan-500 via-blue-500 to-indigo-500 opacity-60" />
           <div className="pointer-events-none absolute -top-[40%] -right-[10%] size-75 rounded-full bg-cyan-600/10 blur-[100px]" />
@@ -239,7 +245,7 @@ export default function VideosGalleryClient({
                 href="https://www.youtube.com/channel/UC-N2u9tH94W9h0MebX9zQ7A"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/btn font-heading relative inline-flex items-center justify-center gap-2 rounded-full bg-red-600 px-7 py-3.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(220,38,38,0.2)] transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] active:scale-95 sm:text-sm"
+                className="group/btn font-heading text-fixed-white relative inline-flex items-center justify-center gap-2 rounded-full bg-red-600 px-7 py-3.5 text-xs font-bold shadow-[0_0_20px_rgba(220,38,38,0.2)] transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] active:scale-95 sm:text-sm"
               >
                 <LuSparkles className="size-4" />
                 Subscribe on YouTube

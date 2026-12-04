@@ -79,14 +79,14 @@ const VideoCard = ({
   isShort?: boolean;
 }) => (
   <div
-    className={`relative w-full overflow-hidden rounded-2xl border border-white/10 bg-[#131320] shadow-[0_20px_50px_rgba(0,0,0,0.5)] ${
+    className={`bg-surface-hover relative w-full overflow-hidden rounded-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] ${
       isShort ? 'aspect-9/16' : 'aspect-video'
     }`}
   >
     {videoId ? (
       <YouTubeFacade videoId={videoId} />
     ) : (
-      <div className="absolute inset-0 flex items-center justify-center bg-[#1a1a2e]/50 text-[#9ca3af]/50">
+      <div className="bg-surface-hover/50 text-muted/50 absolute inset-0 flex items-center justify-center">
         <span className="text-sm">
           Placeholder {isShort ? '(Short)' : '(Video)'}
         </span>
@@ -200,19 +200,21 @@ export default async function Page() {
           ],
         }}
       />
-      <div className="bg-[#05050A] text-[#f0f0f5]">
+      <div className="bg-background text-foreground">
         {/* =======================================================================
           1. HERO SECTION
           ======================================================================= */}
-        <section className="relative flex min-h-svh items-center overflow-hidden bg-[#020205] pt-24 pb-16 md:pt-32">
+        <section className="bg-background-deep relative flex min-h-svh items-center overflow-hidden pt-24 pb-16 md:pt-32">
           <CockpitImage
             fill
-            className="absolute inset-0 object-cover object-center opacity-50"
+            className="absolute inset-0 object-cover object-center light:opacity-35 opacity-50"
             asset={classesData.hero_image}
             lazy={false}
             loaderPlaceholder={false}
             containerClassName="absolute inset-0 bg-transparent size-full"
           />
+          {/* Light mode: fade the photo into the page instead of a hard edge */}
+          <div className="from-background pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-48 bg-linear-to-t to-transparent light:block" />
 
           <div className="site-container relative z-20 flex flex-col items-center gap-12 lg:flex-row lg:gap-20">
             <div className="flex flex-1 flex-col items-center pt-10 text-center lg:pt-0">
@@ -392,7 +394,7 @@ export default async function Page() {
           2. STUDENT RESULTS
           ======================================================================= */}
         <section
-          className="relative w-full overflow-x-clip bg-[#05050A] py-12 md:py-16"
+          className="bg-background relative w-full overflow-x-clip py-12 md:py-16"
           id="results"
         >
           <div className="absolute top-0 left-1/2 z-20 h-px w-full max-w-[80%] -translate-x-1/2 bg-linear-to-r from-transparent via-white/10 to-transparent md:max-w-4xl" />
@@ -464,7 +466,7 @@ export default async function Page() {
           3. PROGRAM OVERVIEW
           ======================================================================= */}
         <section
-          className="relative w-full overflow-x-clip bg-[#05050A] pb-16 md:pb-24"
+          className="bg-background relative w-full overflow-x-clip pb-16 md:pb-24"
           id="overview"
         >
           <div className="site-container relative z-10">
@@ -486,7 +488,7 @@ export default async function Page() {
           4. WHAT YOU ACHIEVE (Static transformation dashboard)
           ======================================================================= */}
         <section
-          className="relative w-full overflow-x-clip bg-[#05050A] pb-12 md:pb-16"
+          className="bg-background relative w-full overflow-x-clip pb-12 md:pb-16"
           id="achieve"
         >
           <div className="pointer-events-none absolute inset-0 z-0 overflow-visible">
@@ -567,7 +569,7 @@ export default async function Page() {
               </div>
 
               {/* Center Floating VS Badge (Overlap on Large Screens) */}
-              <div className="group absolute top-1/2 left-1/2 z-20 hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-[#05050A] text-xs font-black text-gray-400 shadow-2xl lg:flex">
+              <div className="group bg-background absolute top-1/2 left-1/2 z-20 hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full border border-white/10 text-xs font-black text-gray-400 shadow-2xl lg:flex">
                 <div className="absolute inset-0 bg-linear-to-tr from-rose-500/10 to-emerald-500/10 opacity-50 transition-transform duration-700 group-hover:scale-150" />
                 <span className="font-heading relative z-10 bg-linear-to-r from-emerald-400 to-rose-400 bg-clip-text pl-0.5 tracking-widest text-transparent">
                   VS
@@ -576,7 +578,7 @@ export default async function Page() {
             </div>
 
             {/* Logistics Dashboard Control Center */}
-            <div className="relative z-10 mt-12 w-full overflow-hidden rounded-3xl border border-white/10 bg-[#07070F]/80 px-5 py-6 shadow-[0_40px_100px_rgba(0,0,0,0.6)] backdrop-blur-3xl sm:rounded-[2.5rem] sm:p-10 md:p-12">
+            <div className="bg-surface-card/80 relative z-10 mt-12 w-full overflow-hidden rounded-3xl border border-white/10 px-5 py-6 shadow-[0_40px_100px_rgba(0,0,0,0.6)] backdrop-blur-3xl sm:rounded-[2.5rem] sm:p-10 md:p-12">
               {/* Glowing Accent Strip */}
               <div className="absolute top-0 left-0 h-1 w-full bg-linear-to-r from-cyan-500 via-blue-500 to-indigo-500 opacity-60" />
 
@@ -781,7 +783,7 @@ export default async function Page() {
           5. PRICING SECTION
           ======================================================================= */}
         <section
-          className="relative w-full overflow-visible border-t border-cyan-500/10 bg-[#05050A] py-12 md:py-16"
+          className="bg-background relative w-full overflow-visible border-t border-cyan-500/10 py-12 md:py-16"
           id="pricing"
         >
           <div className="site-container relative z-10">
@@ -815,7 +817,7 @@ export default async function Page() {
           6. REVIEWS (Google Reviews Infinite CSS Marquee)
           ======================================================================= */}
         <section
-          className="relative w-full overflow-hidden border-t border-amber-500/10 bg-[#05050A] py-16 md:py-24"
+          className="bg-background relative w-full overflow-hidden border-t border-amber-500/10 py-16 md:py-24"
           id="reviews"
         >
           <div className="pointer-events-none absolute inset-0 z-0">
@@ -848,7 +850,7 @@ export default async function Page() {
           7. FAQ SECTION
           ======================================================================= */}
         <section
-          className="relative w-full border-t border-indigo-500/10 bg-[#05050A] py-16 md:py-24"
+          className="bg-background relative w-full border-t border-indigo-500/10 py-16 md:py-24"
           id="faq"
         >
           <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">

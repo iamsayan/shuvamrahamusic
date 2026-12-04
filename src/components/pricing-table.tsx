@@ -36,7 +36,7 @@ const THEME_MAP: Record<string, Record<string, string>> = {
     card: 'border-emerald-500/20 bg-emerald-950/10 hover:border-emerald-500/40 hover:bg-emerald-900/10 shadow-[0_0_30px_rgba(16,185,129,0.02)]',
     glow: 'bg-emerald-500/10',
     button:
-      'bg-emerald-600 hover:bg-emerald-500 text-white shadow-[0_0_20px_rgba(16,185,129,0.3)]',
+      'bg-emerald-600 hover:bg-emerald-500 text-fixed-white shadow-[0_0_20px_rgba(16,185,129,0.3)]',
     icon: 'text-emerald-400 bg-emerald-500/20',
     text: 'text-emerald-400',
     price: 'text-white',
@@ -45,7 +45,7 @@ const THEME_MAP: Record<string, Record<string, string>> = {
     card: 'border-amber-500/20 bg-amber-950/10 hover:border-amber-500/40 hover:bg-amber-900/10 shadow-[0_0_30px_rgba(245,158,11,0.02)]',
     glow: 'bg-amber-500/10',
     button:
-      'bg-amber-600 hover:bg-amber-500 text-white shadow-[0_0_20px_rgba(245,158,11,0.3)]',
+      'bg-amber-600 hover:bg-amber-500 text-fixed-white shadow-[0_0_20px_rgba(245,158,11,0.3)]',
     icon: 'text-amber-400 bg-amber-500/20',
     text: 'text-amber-400',
     price: 'text-white',
@@ -54,7 +54,7 @@ const THEME_MAP: Record<string, Record<string, string>> = {
     card: 'border-blue-500/40 bg-blue-900/20 hover:border-blue-400/60 hover:bg-blue-900/30 shadow-[0_0_50px_rgba(59,130,246,0.15)]',
     glow: 'bg-blue-500/20',
     button:
-      'bg-linear-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white shadow-[0_0_30px_rgba(59,130,246,0.5)]',
+      'bg-linear-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-fixed-white shadow-[0_0_30px_rgba(59,130,246,0.5)]',
     icon: 'text-blue-400 bg-blue-500/20',
     text: 'text-blue-400',
     price:
@@ -64,7 +64,7 @@ const THEME_MAP: Record<string, Record<string, string>> = {
     card: 'border-violet-500/20 bg-violet-950/10 hover:border-violet-500/40 hover:bg-violet-900/10 shadow-[0_0_30px_rgba(139,92,246,0.02)]',
     glow: 'bg-violet-500/10',
     button:
-      'bg-violet-600 hover:bg-violet-500 text-white shadow-[0_0_20px_rgba(139,92,246,0.3)]',
+      'bg-violet-600 hover:bg-violet-500 text-fixed-white shadow-[0_0_20px_rgba(139,92,246,0.3)]',
     icon: 'text-violet-400 bg-violet-500/20',
     text: 'text-violet-400',
     price: 'text-white',
@@ -157,8 +157,8 @@ export default function PricingTable({
                 {popular && (
                   <div className="absolute top-3 right-3 z-20 sm:top-6 sm:right-10">
                     <div className="flex items-center gap-1.5 rounded-full bg-linear-to-r from-amber-500 to-orange-400 px-3 py-1 shadow-[0_0_15px_rgba(245,158,11,0.4)]">
-                      <LuSparkles className="size-3 text-white" />
-                      <span className="text-[9px] font-bold tracking-widest whitespace-nowrap text-white uppercase sm:text-xs">
+                      <LuSparkles className="text-fixed-white size-3" />
+                      <span className="text-fixed-white text-[9px] font-bold tracking-widest whitespace-nowrap uppercase sm:text-xs">
                         Most Popular
                       </span>
                     </div>

@@ -277,7 +277,7 @@ export default function BlogPostClient({
             <div
               className={`absolute top-0 left-0 h-0.75 w-full bg-linear-to-r ${BRIGHT_GRADIENTS[themeKey] || BRIGHT_GRADIENTS['default']} z-20 opacity-50`}
             />
-            <div className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-[#020205]/60 via-transparent to-transparent" />
+            <div className="from-background-deep/60 pointer-events-none absolute inset-0 z-10 bg-linear-to-t via-transparent to-transparent" />
             <div className="relative aspect-video max-h-125 w-full">
               <CockpitImage
                 asset={post.coverImage}
@@ -395,7 +395,7 @@ export default function BlogPostClient({
                 </div>
 
                 {/* Promotional CTA Box */}
-                <div className="group/card relative overflow-hidden rounded-2xl border border-white/10 bg-[#07070F]/90 p-6 shadow-xl backdrop-blur-xl">
+                <div className="group/card bg-surface-card/90 relative overflow-hidden rounded-2xl border border-white/10 p-6 shadow-xl backdrop-blur-xl">
                   {/* Glowing Top Strip */}
                   <div className="absolute top-0 left-0 h-1 w-full bg-linear-to-r from-cyan-500 via-blue-500 to-indigo-500 opacity-60" />
 
@@ -413,7 +413,7 @@ export default function BlogPostClient({
                       href="https://calendly.com/shuvamraha10/intro-call"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/btn font-heading relative flex w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 py-3 text-xs font-bold text-white shadow-[0_0_15px_rgba(6,182,212,0.2)] transition-all hover:scale-102 active:scale-98"
+                      className="group/btn font-heading text-fixed-white relative flex w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 py-3 text-xs font-bold shadow-[0_0_15px_rgba(6,182,212,0.2)] transition-all hover:scale-102 active:scale-98"
                     >
                       <LuPhone className="size-4" />
                       Book Free Intro Call

@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react';
 
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 
-
 export default function SliderGallery({
   children,
   itemWidth = 320,
@@ -103,7 +102,7 @@ export default function SliderGallery({
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pt-2 pb-4 md:mx-0 md:gap-6 md:px-0"
+          className="-mx-5 flex snap-x snap-mandatory scrollbar-none gap-5 overflow-x-auto px-5 pt-2 pb-4 md:mx-0 md:gap-6 md:px-0"
         >
           {children}
         </div>
@@ -111,14 +110,14 @@ export default function SliderGallery({
         {/* Nav Buttons (Visible all the time) */}
         <button
           onClick={scrollLeft}
-          className="absolute top-1/2 left-0 z-20 flex size-12 -translate-x-2 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-[#05050A]/90 text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/10 md:-translate-x-6"
+          className="bg-background/90 absolute top-1/2 left-0 z-20 flex size-12 -translate-x-2 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/10 md:-translate-x-6"
         >
           <LuChevronLeft className="size-6 pr-0.5" />
         </button>
 
         <button
           onClick={scrollRight}
-          className="absolute top-1/2 right-0 z-20 flex size-12 translate-x-2 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-[#05050A]/90 text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/10 md:translate-x-6"
+          className="bg-background/90 absolute top-1/2 right-0 z-20 flex size-12 translate-x-2 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 text-white shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/10 md:translate-x-6"
         >
           <LuChevronRight className="size-6 pl-0.5" />
         </button>

@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+
 import PageLayout from '@/components/page-layout';
+
 import { FaAmazon, FaApple, FaSpotify } from 'react-icons/fa6';
 import { LuMusic, LuRadio, LuSparkles } from 'react-icons/lu';
 import { SiYoutubemusic } from 'react-icons/si';
@@ -68,7 +70,7 @@ export default function AudiosGalleryClient() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Interactive Embed Widget */}
           <div className="flex flex-col gap-4 lg:col-span-7">
-            <div className="relative overflow-hidden rounded-3xl border border-white/6 bg-[#0A0A15]/60 p-6 shadow-2xl backdrop-blur-2xl">
+            <div className="bg-surface/60 relative overflow-hidden rounded-3xl border border-white/6 p-6 shadow-2xl backdrop-blur-2xl">
               {/* Decorative Glow */}
               <div className="pointer-events-none absolute -top-24 -left-24 size-60 rounded-full bg-cyan-500/10 blur-[90px]" />
 
@@ -195,7 +197,7 @@ export default function AudiosGalleryClient() {
             </div>
 
             {/* Portal links to major streaming networks */}
-            <div className="space-y-4 rounded-3xl border border-white/4 bg-[#0A0A15]/40 p-6">
+            <div className="bg-surface/40 space-y-4 rounded-3xl border border-white/4 p-6">
               <div className="flex items-center gap-2">
                 <LuSparkles className="size-4.5 text-cyan-400" />
                 <h3 className="font-heading text-sm font-bold text-white">

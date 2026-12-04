@@ -39,18 +39,18 @@ export default function CoachImageSlider({ images }: CoachImageSliderProps) {
   }
 
   return (
-    <div className="relative overflow-hidden size-full">
+    <div className="relative size-full overflow-hidden">
       {images.map((img, imgIdx) => (
         <div
           key={img._id}
-          className="absolute inset-0 transition-all duration-1000 ease-in-out size-full"
+          className="absolute inset-0 size-full transition-all duration-1000 ease-in-out"
           style={{
             transform: `translateX(${(imgIdx - activeImgIdx) * 100}%)`,
           }}
         >
           <CockpitImage
             asset={img}
-            className="object-cover object-top opacity-90 transition-transform duration-[2000ms] hover:scale-105 size-full"
+            className="size-full object-cover object-top opacity-90 transition-transform duration-[2000ms] hover:scale-105"
             fill
             mode="resize"
             quality={85}
@@ -61,7 +61,10 @@ export default function CoachImageSlider({ images }: CoachImageSliderProps) {
       ))}
 
       {hasMultipleImages && (
-        <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 rounded-full border border-white/5 bg-black/30 px-2.5 py-1 backdrop-blur-md">
+        <div
+          data-theme="dark"
+          className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 rounded-full border border-white/5 bg-black/30 px-2.5 py-1 backdrop-blur-md"
+        >
           {images.map((_, idx) => (
             <button
               key={idx}

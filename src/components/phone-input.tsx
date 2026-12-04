@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
 
-import { LuSearch, LuGlobe } from 'react-icons/lu';
+import { LuGlobe, LuSearch } from 'react-icons/lu';
 import PhoneInput, { type Country } from 'react-phone-number-input';
 
 interface PhoneInputFieldProps {
@@ -124,7 +124,7 @@ function TailwindCountrySelect({
             <Icon country={value} label={selectedOption?.label || ''} />
           </span>
         ) : (
-          <span className="flex shrink-0 items-center justify-center h-[14px] w-[21px]">
+          <span className="flex h-[14px] w-[21px] shrink-0 items-center justify-center">
             <LuGlobe className="size-4 text-cyan-400" />
           </span>
         )}
@@ -138,7 +138,7 @@ function TailwindCountrySelect({
         <div
           id="country-listbox"
           role="listbox"
-          className="absolute top-full left-0 z-50 mt-2 flex max-h-60 w-64 flex-col rounded-2xl border border-white/10 bg-[#05050A]/95 p-1.5 shadow-2xl backdrop-blur-md"
+          className="bg-background/95 absolute top-full left-0 z-50 mt-2 flex max-h-60 w-64 flex-col rounded-2xl border border-white/10 p-1.5 shadow-2xl backdrop-blur-md"
           onClick={(e) => e.stopPropagation()} // Prevent closing when clicking scrollbar or menu padding
         >
           {/* Search Box */}
@@ -188,7 +188,7 @@ function TailwindCountrySelect({
                     }`}
                   >
                     {Icon && (
-                      <span className="flex shrink-0 items-center justify-center [&_svg]:h-[10px] [&_svg]:w-[15px] [&_svg]:rounded-[1px] h-[10px] w-[15px]">
+                      <span className="flex h-[10px] w-[15px] shrink-0 items-center justify-center [&_svg]:h-[10px] [&_svg]:w-[15px] [&_svg]:rounded-[1px]">
                         {option.value ? (
                           <Icon country={option.value} label={option.label} />
                         ) : (

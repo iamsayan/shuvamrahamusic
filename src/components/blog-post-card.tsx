@@ -23,7 +23,10 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
   // Clean raw YouTube and external links from the excerpt text to look professional
   const cleanExcerpt = post.excerpt
     ? post.excerpt
-        .replace(/https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\/[^\s]*/gi, '')
+        .replace(
+          /https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\/[^\s]*/gi,
+          ''
+        )
         .replace(/https?:\/\/[^\s]*/gi, '')
         .replace(/^[\s|•*-]+/, '')
         .trim()
@@ -31,7 +34,7 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
 
   return (
     <div
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-[1.8rem] border border-white/5 bg-[#0C0C16]/50 shadow-lg backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:bg-[#0E0E22]/80 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:${theme.border}`}
+      className={`group bg-surface/50 hover:bg-surface-raised/80 relative flex flex-col justify-between overflow-hidden rounded-[1.8rem] border border-white/5 shadow-lg backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)] hover:${theme.border}`}
     >
       {/* Glowing Top Accent Strip */}
       <div
@@ -40,7 +43,7 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
 
       {/* Inner accent glow on hover */}
       <div
-        className={`pointer-events-none absolute -right-16 -bottom-16 rounded-full ${GLOW_COLORS[themeKey] || GLOW_COLORS['default']} z-0 opacity-0 blur-[40px] transition-opacity duration-700 group-hover:opacity-100 size-36`}
+        className={`pointer-events-none absolute -right-16 -bottom-16 rounded-full ${GLOW_COLORS[themeKey] || GLOW_COLORS['default']} z-0 size-36 opacity-0 blur-[40px] transition-opacity duration-700 group-hover:opacity-100`}
       />
 
       <div>
@@ -53,7 +56,7 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
               fill
             />
           )}
-          <div className="absolute inset-0 bg-linear-to-t from-[#020205]/40 to-transparent" />
+          <div className="from-background-deep/40 absolute inset-0 bg-linear-to-t to-transparent" />
         </div>
 
         {/* Metadata & Title */}

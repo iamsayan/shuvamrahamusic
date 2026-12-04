@@ -99,7 +99,7 @@ export default function PageLayout({
       : 'items-start text-left';
 
   return (
-    <div className="relative flex w-full flex-1 flex-col bg-[#05050A] pt-24 pb-24 text-[#f0f0f5]">
+    <div className="bg-background text-foreground relative flex w-full flex-1 flex-col pt-24 pb-24">
       {/* Floating Instrument Accents */}
       {/* <div className="animate-float-1 pointer-events-none absolute top-1/3 left-8 hidden opacity-20 xl:block">
         <LuMusic className="text-cyan-400 size-8" />
@@ -197,7 +197,7 @@ export default function PageLayout({
         {/* Main Content Card or Plain Wrapper */}
         {variant === 'card' ? (
           <div
-            className={`group/card relative flex w-full flex-col ${textAlignmentClass} overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#07070F]/85 p-6 shadow-[0_40px_100px_rgba(0,0,0,0.6)] backdrop-blur-3xl transition-all duration-500 hover:border-cyan-500/20 sm:p-10 md:p-12`}
+            className={`group/card relative flex w-full flex-col ${textAlignmentClass} bg-surface-card/85 overflow-hidden rounded-[2.5rem] border border-white/10 p-6 shadow-[0_40px_100px_rgba(0,0,0,0.6)] backdrop-blur-3xl transition-all duration-500 hover:border-cyan-500/20 sm:p-10 md:p-12`}
           >
             {/* Glowing Top Accent Strip */}
             <div className="absolute top-0 left-0 h-1 w-full bg-linear-to-r from-cyan-500 via-blue-500 to-indigo-500 opacity-60" />

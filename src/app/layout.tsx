@@ -10,6 +10,7 @@ import Header from '@/components/header';
 import UTMTracker from '@/components/utm-tracker';
 import WhatsappButton from '@/components/whatsapp-button';
 import { getPricingPlans, getSettings } from '@/lib/data';
+import { themeInitScript } from '@/lib/theme';
 import '@bprogress/core/css';
 import { GoogleTagManager } from '@next/third-parties/google';
 
@@ -69,13 +70,16 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#05050a',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#05050a' },
+    { media: '(prefers-color-scheme: light)', color: '#f3f4f8' },
+  ],
+  colorScheme: 'dark light',
 };
 
 function RootLoader() {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#05050A]">
+    <div className="bg-background fixed inset-0 z-50 flex flex-col items-center justify-center">
       {/* Background glows */}
       <div className="absolute h-[300px] w-[300px] rounded-full bg-cyan-500/10 blur-[80px]" />
       <div className="absolute h-[300px] w-[300px] rounded-full bg-indigo-500/5 blur-[100px]" />
@@ -143,9 +147,14 @@ export default async function RootLayout({
     <html
       lang="en"
       className={`${outfit.variable}`}
-      suppressHydrationWarning={process.env.NODE_ENV === 'production'}
+      data-theme="dark"
+      // The theme script below updates data-theme before hydration
+      suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       {process.env.NODE_ENV === 'production' && (
         <>
           <GoogleTagManager
@@ -159,7 +168,7 @@ export default async function RootLayout({
           />
         </>
       )}
-      <body className="overflow-x-hidden bg-[#05050A] antialiased">
+      <body className="bg-background text-foreground overflow-x-hidden antialiased">
         <Providers
           settingsPromise={settings}
           pricingPlansPromise={pricingPlans}

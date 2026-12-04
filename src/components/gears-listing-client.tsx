@@ -3,8 +3,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 import CockpitImage from '@/components/cockpit-image';
-import { GearItem } from '@/types';
 import { useLivePreview } from '@/hooks/use-live-preview';
+import { GearItem } from '@/types';
 
 import { FaAmazon } from 'react-icons/fa6';
 import {
@@ -287,7 +287,7 @@ export default function GearsListingClient({
             </button>
 
             {isDropdownOpen && (
-              <div className="animate-in fade-in slide-in-from-top-2 absolute right-0 left-0 z-50 mt-2 max-h-60 overflow-y-auto rounded-2xl border border-white/10 bg-[#0A0A16] p-2 shadow-2xl backdrop-blur-md duration-200">
+              <div className="animate-in fade-in slide-in-from-top-2 bg-surface absolute right-0 left-0 z-50 mt-2 max-h-60 overflow-y-auto rounded-2xl border border-white/10 p-2 shadow-2xl backdrop-blur-md duration-200">
                 {activeCategories.map((cat) => {
                   const theme = categoryThemes[cat] || DEFAULT_THEME;
                   const isSelected = selectedCategory === cat;
@@ -327,7 +327,7 @@ export default function GearsListingClient({
 
       {/* Gears Inventory Listing Grid */}
       {filteredGears.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-white/5 bg-[#080812]/30 py-24 text-center backdrop-blur-xl">
+        <div className="bg-surface-card/30 flex flex-col items-center justify-center rounded-3xl border border-white/5 py-24 text-center backdrop-blur-xl">
           <LuSearch className="mb-4 size-10 animate-bounce text-gray-600" />
           <p className="max-w-md text-base text-gray-500 sm:text-lg">
             No gear matches &quot;{searchQuery}&quot;. Try exploring other
@@ -348,7 +348,7 @@ export default function GearsListingClient({
       )}
 
       {/* Affiliate support and support text footer section */}
-      <div className="mt-20 rounded-3xl border border-white/5 bg-[#080812]/40 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-3xl sm:p-8 md:p-10">
+      <div className="bg-surface-card/40 mt-20 rounded-3xl border border-white/5 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-3xl sm:p-8 md:p-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-center">
           <div className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-400">
             <LuInfo className="size-6" />
@@ -445,7 +445,10 @@ function GearCard({
       />
 
       {/* Image Slider Wrapper */}
-      <div className="relative h-52 min-h-[200px] shrink-0 overflow-hidden bg-black/50 sm:h-60 md:h-auto md:min-h-0 md:w-[35%] lg:w-[40%]">
+      <div
+        data-theme="dark"
+        className="relative h-52 min-h-[200px] shrink-0 overflow-hidden bg-black/50 sm:h-60 md:h-auto md:min-h-0 md:w-[35%] lg:w-[40%]"
+      >
         {item.images && item.images.length > 0 ? (
           <div className="relative size-full">
             {item.images.map((img, imgIdx) => (
@@ -477,19 +480,22 @@ function GearCard({
           <>
             <button
               onClick={handlePrevImage}
-              className="absolute top-1/2 left-3 z-10 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/40 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100 hover:bg-black/70 active:scale-95"
+              className="text-fixed-white absolute top-1/2 left-3 z-10 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/40 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100 hover:bg-black/70 active:scale-95"
             >
               <LuChevronLeft className="size-5" />
             </button>
             <button
               onClick={handleNextImage}
-              className="absolute top-1/2 right-3 z-10 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/40 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100 hover:bg-black/70 active:scale-95"
+              className="text-fixed-white absolute top-1/2 right-3 z-10 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/40 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100 hover:bg-black/70 active:scale-95"
             >
               <LuChevronRight className="size-5" />
             </button>
 
             {/* Dots Position Indicator Bar */}
-            <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 rounded-full border border-white/5 bg-black/30 px-2.5 py-1 backdrop-blur-md">
+            <div
+              data-theme="dark"
+              className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 rounded-full border border-white/5 bg-black/30 px-2.5 py-1 backdrop-blur-md"
+            >
               {item.images.map((_, idx) => (
                 <button
                   key={idx}

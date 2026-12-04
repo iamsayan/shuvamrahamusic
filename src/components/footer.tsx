@@ -133,7 +133,7 @@ export default function Footer() {
       : mediaLinks;
 
   return (
-    <footer className="relative w-full overflow-hidden bg-[#020205] pt-8 pb-4 md:pt-10">
+    <footer className="bg-background-deep relative w-full overflow-hidden pt-8 pb-4 md:pt-10">
       {/* Glowing Top Border */}
       <div className="absolute top-0 left-0 h-[1px] w-full bg-linear-to-r from-transparent via-indigo-500/10 to-transparent" />
       <div className="absolute top-0 left-1/2 h-[1px] w-1/2 -translate-x-1/2 bg-linear-to-r from-transparent via-cyan-400/30 to-transparent blur-[2px]" />
@@ -152,7 +152,7 @@ export default function Footer() {
                 alt="Shuvam Raha Logo"
                 width={80}
                 height={50}
-                className="h-10 w-auto object-contain md:h-12"
+                className="light:invert h-10 w-auto object-contain md:h-12"
                 loading="eager"
               />
             </div>

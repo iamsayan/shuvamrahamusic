@@ -51,8 +51,8 @@ const SuccessModal = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#020205]/80 backdrop-blur-md transition-all duration-300">
-      <div className="relative mx-4 w-full max-w-md transform overflow-hidden rounded-[2rem] border border-white/10 bg-[#0A0A15]/95 p-8 text-center shadow-2xl backdrop-blur-3xl">
+    <div className="bg-background-deep/80 fixed inset-0 z-50 flex items-center justify-center backdrop-blur-md transition-all duration-300">
+      <div className="bg-surface/95 relative mx-4 w-full max-w-md transform overflow-hidden rounded-[2rem] border border-white/10 p-8 text-center shadow-2xl backdrop-blur-3xl">
         {/* Glowing top accent */}
         <div className="absolute top-0 left-0 h-1.5 w-full bg-linear-to-r from-emerald-500 to-teal-400" />
 
@@ -94,7 +94,7 @@ const SuccessModal = ({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="ml-2 cursor-pointer rounded-lg border border-white/10 bg-[#070710] p-1.5 text-gray-400 transition-all hover:bg-white/5 hover:text-white active:scale-95"
+                  className="bg-surface-card ml-2 cursor-pointer rounded-lg border border-white/10 p-1.5 text-gray-400 transition-all hover:bg-white/5 hover:text-white active:scale-95"
                   title="Copy Transaction ID"
                 >
                   {copied ? (
@@ -131,7 +131,7 @@ const SuccessModal = ({
           <button
             type="button"
             onClick={onReset}
-            className="font-heading mt-8 w-full cursor-pointer rounded-xl bg-linear-to-r from-emerald-500 to-teal-600 py-3 text-xs font-bold text-white shadow-md transition-all hover:scale-[1.01] hover:shadow-[0_0_20px_rgba(52,211,153,0.3)] active:scale-95 sm:text-sm"
+            className="font-heading text-fixed-white mt-8 w-full cursor-pointer rounded-xl bg-linear-to-r from-emerald-500 to-teal-600 py-3 text-xs font-bold shadow-md transition-all hover:scale-[1.01] hover:shadow-[0_0_20px_rgba(52,211,153,0.3)] active:scale-95 sm:text-sm"
           >
             Go Back
           </button>
@@ -148,8 +148,8 @@ const ErrorModal = ({
   error: string;
   onClose: () => void;
 }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#020205]/80 backdrop-blur-md transition-all duration-300">
-    <div className="relative mx-4 w-full max-w-md transform overflow-hidden rounded-[2rem] border border-white/10 bg-[#0A0A15]/95 p-8 text-center shadow-2xl backdrop-blur-3xl">
+  <div className="bg-background-deep/80 fixed inset-0 z-50 flex items-center justify-center backdrop-blur-md transition-all duration-300">
+    <div className="bg-surface/95 relative mx-4 w-full max-w-md transform overflow-hidden rounded-[2rem] border border-white/10 p-8 text-center shadow-2xl backdrop-blur-3xl">
       {/* Glowing top accent */}
       <div className="absolute top-0 left-0 h-1.5 w-full bg-linear-to-r from-rose-500 to-red-600" />
 
@@ -175,7 +175,7 @@ const ErrorModal = ({
         <button
           type="button"
           onClick={onClose}
-          className="font-heading mt-8 w-full cursor-pointer rounded-xl bg-linear-to-r from-rose-500 to-red-600 py-3 text-xs font-bold text-white shadow-md transition-all hover:scale-[1.01] hover:shadow-[0_0_20px_rgba(244,63,94,0.3)] active:scale-95 sm:text-sm"
+          className="font-heading text-fixed-white mt-8 w-full cursor-pointer rounded-xl bg-linear-to-r from-rose-500 to-red-600 py-3 text-xs font-bold shadow-md transition-all hover:scale-[1.01] hover:shadow-[0_0_20px_rgba(244,63,94,0.3)] active:scale-95 sm:text-sm"
         >
           Close &amp; Try Again
         </button>
@@ -186,19 +186,19 @@ const ErrorModal = ({
 
 const THEME_MAP: Record<string, Record<string, string>> = {
   emerald: {
-    btn: 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-[0_0_20px_rgba(16,185,129,0.3)] border-emerald-500/30',
+    btn: 'bg-emerald-600 hover:bg-emerald-500 text-fixed-white shadow-[0_0_20px_rgba(16,185,129,0.3)] border-emerald-500/30',
     text: 'text-emerald-400',
   },
   amber: {
-    btn: 'bg-amber-600 hover:bg-amber-500 text-white shadow-[0_0_20px_rgba(245,158,11,0.3)] border-amber-500/30',
+    btn: 'bg-amber-600 hover:bg-amber-500 text-fixed-white shadow-[0_0_20px_rgba(245,158,11,0.3)] border-amber-500/30',
     text: 'text-amber-400',
   },
   blue: {
-    btn: 'bg-linear-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white shadow-[0_0_20px_rgba(59,130,246,0.3)] border-blue-500/30',
+    btn: 'bg-linear-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-fixed-white shadow-[0_0_20px_rgba(59,130,246,0.3)] border-blue-500/30',
     text: 'text-cyan-400',
   },
   violet: {
-    btn: 'bg-violet-600 hover:bg-violet-500 text-white shadow-[0_0_20px_rgba(139,92,246,0.3)] border-violet-500/30',
+    btn: 'bg-violet-600 hover:bg-violet-500 text-fixed-white shadow-[0_0_20px_rgba(139,92,246,0.3)] border-violet-500/30',
     text: 'text-violet-400',
   },
 };
@@ -565,7 +565,7 @@ export default function SecurePayPortal() {
                       {plan.name}
                     </span>
                     {popular && (
-                      <span className="rounded-full bg-linear-to-r from-amber-500 to-orange-400 px-2 py-0.5 text-[9px] font-bold tracking-wider text-white uppercase">
+                      <span className="text-fixed-white rounded-full bg-linear-to-r from-amber-500 to-orange-400 px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase">
                         Popular
                       </span>
                     )}

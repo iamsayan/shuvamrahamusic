@@ -17,7 +17,7 @@ const BRANDS: Brand[] = [
     width: 140,
     height: 50,
     // Laney is already white-on-black, so we only control opacity to blend it seamlessly
-    filterClass: 'opacity-60 transition-all duration-300 hover:opacity-100',
+    filterClass: 'light:invert opacity-60 transition-all duration-300 hover:opacity-100',
   },
   {
     name: 'Landscape',
@@ -26,7 +26,7 @@ const BRANDS: Brand[] = [
     height: 50,
     // Turn Furtados into a flat white logo by default, showing its red brand color on hover
     filterClass:
-      'opacity-60 brightness-0 invert transition-all duration-300 hover:opacity-100 hover:brightness-100 hover:invert-0',
+      'opacity-60 brightness-0 invert light:invert-0 transition-all duration-300 hover:opacity-100 hover:brightness-100 hover:invert-0',
   },
 ];
 
@@ -63,7 +63,7 @@ export default function BrandEndorsements({
           </div>
         )}
 
-        <div className="group/card relative overflow-hidden rounded-3xl border border-white/10 bg-[#0A0A15]/60 p-6 shadow-xl backdrop-blur-md transition-all duration-500 hover:border-cyan-500/20 sm:p-8">
+        <div className="group/card bg-surface/60 relative overflow-hidden rounded-3xl border border-white/10 p-6 shadow-xl backdrop-blur-md transition-all duration-500 hover:border-cyan-500/20 sm:p-8">
           <div className="pointer-events-none absolute -top-10 -left-10 size-32 rounded-full bg-cyan-500/5 blur-2xl" />
           <div className="pointer-events-none absolute -right-10 -bottom-10 size-32 rounded-full bg-violet-500/5 blur-2xl" />
 
@@ -147,12 +147,12 @@ export default function BrandEndorsements({
 
         {/* Marquee Wrapper with fade gradients on sides */}
         <div className="relative w-full overflow-hidden rounded-2xl border border-white/5 bg-white/1 py-4 md:py-6">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#05050A] to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#05050A] to-transparent" />
+          <div className="from-background pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r to-transparent" />
+          <div className="from-background pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l to-transparent" />
 
-          <div className="flex overflow-x-hidden whitespace-nowrap group">
+          <div className="group flex overflow-x-hidden whitespace-nowrap">
             {/* Track 1 */}
-            <div className="flex shrink-0 items-center justify-around gap-16 pr-16 animate-[scroll-left_40s_linear_infinite] group-hover:[animation-play-state:paused]">
+            <div className="flex shrink-0 animate-[scroll-left_40s_linear_infinite] items-center justify-around gap-16 pr-16 group-hover:[animation-play-state:paused]">
               {MARQUEE_BRANDS.map((brand, idx) => (
                 <div
                   key={`t1-${idx}`}
@@ -171,7 +171,10 @@ export default function BrandEndorsements({
             </div>
 
             {/* Track 2 (Cloned for seamless infinite scroll) */}
-            <div className="flex shrink-0 items-center justify-around gap-16 pr-16 animate-[scroll-left_40s_linear_infinite] group-hover:[animation-play-state:paused]" aria-hidden="true">
+            <div
+              className="flex shrink-0 animate-[scroll-left_40s_linear_infinite] items-center justify-around gap-16 pr-16 group-hover:[animation-play-state:paused]"
+              aria-hidden="true"
+            >
               {MARQUEE_BRANDS.map((brand, idx) => (
                 <div
                   key={`t2-${idx}`}

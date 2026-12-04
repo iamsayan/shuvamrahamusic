@@ -1,16 +1,26 @@
 'use client';
 
 import { useState } from 'react';
-import PageLayout from '@/components/page-layout';
+
 import CockpitImage from '@/components/cockpit-image';
-import { LuCalendar, LuChevronLeft, LuChevronRight, LuMapPin, LuX } from 'react-icons/lu';
+import PageLayout from '@/components/page-layout';
 import type { GalleryImage } from '@/types';
+
+import {
+  LuCalendar,
+  LuChevronLeft,
+  LuChevronRight,
+  LuMapPin,
+  LuX,
+} from 'react-icons/lu';
 
 interface PhotosGalleryClientProps {
   images: GalleryImage[];
 }
 
-export default function PhotosGalleryClient({ images = [] }: PhotosGalleryClientProps) {
+export default function PhotosGalleryClient({
+  images = [],
+}: PhotosGalleryClientProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -72,7 +82,9 @@ export default function PhotosGalleryClient({ images = [] }: PhotosGalleryClient
 
         {/* Photos Grid */}
         {filteredPhotos.length === 0 ? (
-          <div className="py-12 text-center text-gray-400">No photos found.</div>
+          <div className="py-12 text-center text-gray-400">
+            No photos found.
+          </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredPhotos.map((photo, idx) => (
@@ -89,9 +101,12 @@ export default function PhotosGalleryClient({ images = [] }: PhotosGalleryClient
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-[#020205]/60 to-transparent" />
+                  <div className="from-background-deep/60 absolute inset-0 bg-linear-to-t to-transparent" />
                   {photo.group && (
-                    <span className="absolute top-3 right-3 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 text-[8px] font-bold tracking-widest text-cyan-400 uppercase backdrop-blur-md">
+                    <span
+                      data-theme="dark"
+                      className="absolute top-3 right-3 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 text-[8px] font-bold tracking-widest text-cyan-400 uppercase backdrop-blur-md"
+                    >
                       {photo.group}
                     </span>
                   )}
@@ -138,12 +153,13 @@ export default function PhotosGalleryClient({ images = [] }: PhotosGalleryClient
             return (
               <div
                 onClick={() => setLightboxIndex(null)}
-                className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95 p-4 backdrop-blur-md animate-in fade-in duration-300"
+                data-theme="dark"
+                className="animate-in fade-in fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95 p-4 backdrop-blur-md duration-300"
               >
                 {/* Lightbox Content Container */}
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="relative flex max-h-[85vh] w-full max-w-250 flex-col items-center justify-center gap-4 animate-in fade-in zoom-in-95 duration-300"
+                  className="animate-in fade-in zoom-in-95 relative flex max-h-[85vh] w-full max-w-250 flex-col items-center justify-center gap-4 duration-300"
                 >
                   {/* Close Button (placed inside container to sit on top-right of the modal content) */}
                   <button
@@ -151,7 +167,7 @@ export default function PhotosGalleryClient({ images = [] }: PhotosGalleryClient
                       e.stopPropagation();
                       setLightboxIndex(null);
                     }}
-                    className="absolute top-4 right-4 z-55 flex size-10 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white transition-colors hover:bg-white/10 cursor-pointer"
+                    className="text-fixed-white absolute top-4 right-4 z-55 flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/60 transition-colors hover:bg-white/10"
                     aria-label="Close lightbox"
                   >
                     <LuX className="size-5" />
@@ -160,7 +176,7 @@ export default function PhotosGalleryClient({ images = [] }: PhotosGalleryClient
                   {/* Navigation: Prev */}
                   <button
                     onClick={handlePrev}
-                    className="absolute left-2 z-50 flex size-10 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white transition-colors hover:bg-white/10 sm:left-4"
+                    className="text-fixed-white absolute left-2 z-50 flex size-10 items-center justify-center rounded-full border border-white/10 bg-black/60 transition-colors hover:bg-white/10 sm:left-4"
                     aria-label="Previous photo"
                   >
                     <LuChevronLeft className="size-5" />
@@ -181,7 +197,7 @@ export default function PhotosGalleryClient({ images = [] }: PhotosGalleryClient
                   {/* Navigation: Next */}
                   <button
                     onClick={handleNext}
-                    className="absolute right-2 z-50 flex size-10 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white transition-colors hover:bg-white/10 sm:right-4"
+                    className="text-fixed-white absolute right-2 z-50 flex size-10 items-center justify-center rounded-full border border-white/10 bg-black/60 transition-colors hover:bg-white/10 sm:right-4"
                     aria-label="Next photo"
                   >
                     <LuChevronRight className="size-5" />
@@ -205,8 +221,12 @@ export default function PhotosGalleryClient({ images = [] }: PhotosGalleryClient
                     {(currentPhoto.date || currentPhoto.location) && (
                       <div className="flex justify-center gap-4 text-[9px] font-bold text-gray-500 uppercase">
                         {currentPhoto.date && <span>{currentPhoto.date}</span>}
-                        {currentPhoto.date && currentPhoto.location && <span>•</span>}
-                        {currentPhoto.location && <span>{currentPhoto.location}</span>}
+                        {currentPhoto.date && currentPhoto.location && (
+                          <span>•</span>
+                        )}
+                        {currentPhoto.location && (
+                          <span>{currentPhoto.location}</span>
+                        )}
                       </div>
                     )}
                   </div>

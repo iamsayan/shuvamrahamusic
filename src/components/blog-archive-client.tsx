@@ -74,7 +74,7 @@ export default function BlogArchiveClient({
     >
       {/* If no articles found */}
       {posts.length === 0 ? (
-        <div className="mb-12 flex flex-col items-center justify-center rounded-[2.5rem] border border-white/10 bg-[#07070F]/85 p-12 text-center backdrop-blur-3xl md:p-20 lg:mb-16">
+        <div className="bg-surface-card/85 mb-12 flex flex-col items-center justify-center rounded-[2.5rem] border border-white/10 p-12 text-center backdrop-blur-3xl md:p-20 lg:mb-16">
           <LuBookOpen className="mb-6 size-12 animate-pulse text-gray-600" />
           <h3 className="font-heading text-lg font-bold text-white sm:text-xl">
             No Articles Found
@@ -160,7 +160,7 @@ export default function BlogArchiveClient({
       )}
 
       {/* CTA Section Card (Matching design cards of the site) */}
-      <div className="group/card relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#07070F]/85 p-8 shadow-[0_40px_100px_rgba(0,0,0,0.6)] backdrop-blur-3xl transition-all duration-500 hover:border-cyan-500/20 sm:p-12">
+      <div className="group/card bg-surface-card/85 relative overflow-hidden rounded-[2.5rem] border border-white/10 p-8 shadow-[0_40px_100px_rgba(0,0,0,0.6)] backdrop-blur-3xl transition-all duration-500 hover:border-cyan-500/20 sm:p-12">
         {/* Glowing Top Accent Strip */}
         <div className="absolute top-0 left-0 h-1 w-full bg-linear-to-r from-cyan-500 via-blue-500 to-indigo-500 opacity-60" />
         <div className="pointer-events-none absolute -top-[40%] -right-[10%] size-75 rounded-full bg-cyan-600/10 blur-[100px]" />
@@ -186,7 +186,7 @@ export default function BlogArchiveClient({
           <div className="shrink-0">
             <Link
               href="https://calendly.com/shuvamraha10/intro-call"
-              className="group/btn font-heading relative inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 px-7 py-3.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] active:scale-95 sm:text-sm"
+              className="group/btn font-heading text-fixed-white relative inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 px-7 py-3.5 text-xs font-bold shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] active:scale-95 sm:text-sm"
             >
               <LuPhone className="size-4" />
               Book Free Call

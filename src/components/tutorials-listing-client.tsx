@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 
 import YouTubeFacade from '@/components/youtube-facade';
-import { TutorialItem } from '@/types';
 import { useLivePreview } from '@/hooks/use-live-preview';
+import { TutorialItem } from '@/types';
 
 import { LuFileText, LuSearch, LuSparkles, LuX } from 'react-icons/lu';
 
@@ -77,7 +77,10 @@ export default function TutorialsListingClient({
 }: {
   initialItems?: TutorialItem[];
 }) {
-  const tutorials = useLivePreview<TutorialItem[]>(initialItems || [], 'tutorials');
+  const tutorials = useLivePreview<TutorialItem[]>(
+    initialItems || [],
+    'tutorials'
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
 
@@ -143,7 +146,7 @@ export default function TutorialsListingClient({
 
       {/* Tutorials Inventory Grid */}
       {filteredTutorials.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-white/5 bg-[#080812]/30 py-24 text-center backdrop-blur-xl">
+        <div className="bg-surface-card/30 flex flex-col items-center justify-center rounded-3xl border border-white/5 py-24 text-center backdrop-blur-xl">
           <LuSearch className="mb-4 size-10 animate-bounce text-gray-600" />
           <p className="max-w-md text-base text-gray-500 sm:text-lg">
             No materials match &quot;{searchQuery}&quot;. Try typing a different
@@ -181,7 +184,7 @@ export default function TutorialsListingClient({
                   <div
                     className={`relative aspect-video w-full overflow-hidden border-b border-white/4 bg-linear-to-br ${theme.gradient} flex items-center justify-center`}
                   >
-                    <div className="absolute inset-0 bg-[#05050A]/70 backdrop-blur-[2px]" />
+                    <div className="bg-background/70 absolute inset-0 backdrop-blur-[2px]" />
                     <div
                       className={`relative flex items-center justify-center rounded-2xl border ${theme.border} ${theme.bg} ${theme.text} ${theme.glow} size-16 transition-transform duration-500 group-hover:scale-110`}
                     >

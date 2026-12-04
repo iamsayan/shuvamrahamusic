@@ -71,7 +71,7 @@ export default async function Home() {
           ],
         }}
       />
-      <div className="relative flex-1 overflow-x-clip bg-[#05050A] text-[#f0f0f5]">
+      <div className="bg-background text-foreground relative flex-1 overflow-x-clip">
         {/* Ambient background glows */}
         <div className="animate-blob-1 pointer-events-none absolute top-1/4 left-1/4 size-100 rounded-full bg-cyan-600/10 blur-[150px]" />
         <div className="animate-blob-2 pointer-events-none absolute top-1/3 right-1/4 size-112.5 rounded-full bg-violet-600/10 blur-[150px]" />
@@ -94,8 +94,8 @@ export default async function Home() {
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,#000_70%,transparent_100%)] bg-[size:3rem_3rem]" />
 
             {/* Radial light spotlight */}
-            <div className="absolute inset-0 bg-radial-[ellipse_80%_60%_at_50%_-10%] from-cyan-500/10 via-transparent to-[#05050A]" />
-            <div className="absolute inset-0 bg-linear-to-b from-[#05050A]/90 via-[#05050A]/60 to-[#05050A]" />
+            <div className="to-background absolute inset-0 bg-radial-[ellipse_80%_60%_at_50%_-10%] from-cyan-500/10 via-transparent" />
+            <div className="from-background/90 via-background/60 to-background absolute inset-0 bg-linear-to-b" />
           </div>
 
           {/* Floating decorative music notes and sparkles in background */}
@@ -168,7 +168,7 @@ export default async function Home() {
                     reviewsWithImages.slice(0, 4).map((rev, idx) => (
                       <div
                         key={idx}
-                        className="relative flex size-9.5 items-center justify-center overflow-hidden rounded-full border border-[#05050A] bg-[#131320] shadow-md select-none"
+                        className="border-background bg-surface-hover relative flex size-9.5 items-center justify-center overflow-hidden rounded-full border shadow-md select-none"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -181,16 +181,16 @@ export default async function Home() {
                     ))
                   ) : (
                     <>
-                      <div className="flex size-9.5 items-center justify-center rounded-full border border-[#05050A] bg-linear-to-tr from-cyan-500 to-blue-500 text-[10px] font-black text-white shadow-md select-none">
+                      <div className="border-background text-fixed-white flex size-9.5 items-center justify-center rounded-full border bg-linear-to-tr from-cyan-500 to-blue-500 text-[10px] font-black shadow-md select-none">
                         R
                       </div>
-                      <div className="flex size-9.5 items-center justify-center rounded-full border border-[#05050A] bg-linear-to-tr from-violet-500 to-indigo-500 text-[10px] font-black text-white shadow-md select-none">
+                      <div className="border-background text-fixed-white flex size-9.5 items-center justify-center rounded-full border bg-linear-to-tr from-violet-500 to-indigo-500 text-[10px] font-black shadow-md select-none">
                         S
                       </div>
-                      <div className="flex size-9.5 items-center justify-center rounded-full border border-[#05050A] bg-linear-to-tr from-amber-500 to-orange-500 text-[10px] font-black text-white shadow-md select-none">
+                      <div className="border-background text-fixed-white flex size-9.5 items-center justify-center rounded-full border bg-linear-to-tr from-amber-500 to-orange-500 text-[10px] font-black shadow-md select-none">
                         A
                       </div>
-                      <div className="flex size-9.5 items-center justify-center rounded-full border border-[#05050A] bg-linear-to-tr from-emerald-500 to-teal-500 text-[10px] font-black text-white shadow-md select-none">
+                      <div className="border-background text-fixed-white flex size-9.5 items-center justify-center rounded-full border bg-linear-to-tr from-emerald-500 to-teal-500 text-[10px] font-black shadow-md select-none">
                         M
                       </div>
                     </>
@@ -220,7 +220,7 @@ export default async function Home() {
               <div className="flex flex-col justify-center gap-4.5 pt-4 sm:flex-row lg:justify-start">
                 <Link
                   href="/guitar-classes-with-shuvam"
-                  className="group relative flex items-center justify-center gap-3 rounded-full bg-linear-to-r from-cyan-500 via-blue-500 to-indigo-600 px-9 py-4.5 text-sm font-bold text-white shadow-[0_0_25px_rgba(6,182,212,0.25)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_35px_rgba(6,182,212,0.45)] active:scale-95"
+                  className="group text-fixed-white relative flex items-center justify-center gap-3 rounded-full bg-linear-to-r from-cyan-500 via-blue-500 to-indigo-600 px-9 py-4.5 text-sm font-bold shadow-[0_0_25px_rgba(6,182,212,0.25)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_35px_rgba(6,182,212,0.45)] active:scale-95"
                 >
                   Join Guitar Classes
                   <LuArrowRight className="size-4.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -241,7 +241,7 @@ export default async function Home() {
               <div className="pointer-events-none absolute top-1/2 left-1/2 size-96 -translate-x-1/2 -translate-y-1/2 [animation:spin_40s_linear_infinite_reverse] rounded-full border border-cyan-500/5" />
               <div className="pointer-events-none absolute top-1/2 left-1/2 size-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/5 blur-3xl" />
               {/* Main premium photo frame container */}
-              <div className="group relative aspect-3/4 w-full max-w-[450px] overflow-hidden rounded-[2.75rem] border border-white/10 bg-[#0C0C16]/40 p-2.5 shadow-2xl backdrop-blur-md transition-all duration-700 hover:scale-[1.02] hover:border-cyan-500/30 hover:shadow-cyan-500/10">
+              <div className="group bg-surface/40 relative aspect-3/4 w-full max-w-[450px] overflow-hidden rounded-[2.75rem] border border-white/10 p-2.5 shadow-2xl backdrop-blur-md transition-all duration-700 hover:scale-[1.02] hover:border-cyan-500/30 hover:shadow-cyan-500/10">
                 <div className="relative size-full overflow-hidden rounded-[2.25rem]">
                   <Image
                     src="/hero-guitarist.jpg"
@@ -251,10 +251,10 @@ export default async function Home() {
                     className="object-cover opacity-90 transition-transform duration-1000 group-hover:scale-105"
                     sizes="(max-width: 1024px) 380px, 450px"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-[#05050A]/90 via-[#05050A]/20 to-transparent" />
+                  <div className="from-background/90 via-background/20 absolute inset-0 bg-linear-to-t to-transparent" />
 
                   {/* Floating floating mini-badge inside photo */}
-                  <div className="absolute right-5 bottom-5 left-5 flex items-center justify-between rounded-2xl border border-white/10 bg-[#05050A]/85 px-4.5 py-3.5 backdrop-blur-md transition-all duration-500 group-hover:border-cyan-500/30">
+                  <div className="bg-background/85 absolute right-5 bottom-5 left-5 flex items-center justify-between rounded-2xl border border-white/10 px-4.5 py-3.5 backdrop-blur-md transition-all duration-500 group-hover:border-cyan-500/30">
                     <div className="flex flex-col text-left">
                       <span className="text-[9px] font-black tracking-widest text-cyan-400 uppercase">
                         Artist / Coach
@@ -281,7 +281,7 @@ export default async function Home() {
         {/* ==========================================================
           2. STATS BAR / CREDENTIALS (Drawn from authorityPoints)
          ========================================================== */}
-        <section className="relative z-10 border-y border-white/5 bg-[#07070F]/50 py-10 backdrop-blur-sm">
+        <section className="bg-surface-card/50 light:bg-transparent relative z-10 border-y border-white/5 py-10 backdrop-blur-sm">
           <div className="site-container">
             <div className="grid grid-cols-2 gap-8 text-center md:grid-cols-5">
               <div className="space-y-1">
@@ -380,7 +380,7 @@ export default async function Home() {
                 return (
                   <div
                     key={idx}
-                    className={`group relative overflow-hidden rounded-[2rem] border border-white/5 bg-[#0C0C16]/50 p-6 shadow-lg backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:bg-[#0E0E22]/80 hover:shadow-2xl ${idx === 0 ? 'hover:border-rose-500/30' : ''} ${idx === 1 ? 'hover:border-amber-500/30' : ''} ${idx === 2 ? 'hover:border-emerald-500/30' : ''} ${idx === 3 ? 'hover:border-violet-500/30' : ''} `}
+                    className={`group bg-surface/50 hover:bg-surface-raised/80 relative overflow-hidden rounded-[2rem] border border-white/5 p-6 shadow-lg backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl ${idx === 0 ? 'hover:border-rose-500/30' : ''} ${idx === 1 ? 'hover:border-amber-500/30' : ''} ${idx === 2 ? 'hover:border-emerald-500/30' : ''} ${idx === 3 ? 'hover:border-violet-500/30' : ''} `}
                   >
                     {/* Floating premium index indicator in background */}
                     <span className="font-heading absolute top-2 right-4 text-5xl font-black text-white/2 transition-all duration-500 select-none group-hover:translate-y-1 group-hover:text-white/5">
@@ -415,7 +415,7 @@ export default async function Home() {
         {/* ==========================================================
           4. GUITAR CLASSES / CURRICULUM HIGHLIGHTS
          ========================================================== */}
-        <section className="relative z-10 border-t border-white/5 bg-[#07070F]/30 py-20 md:py-28">
+        <section className="bg-surface-card/30 light:bg-transparent relative z-10 border-t border-white/5 py-20 md:py-28">
           <div className="site-container">
             {/* Section Header */}
             <div className="mx-auto mb-16 max-w-3xl space-y-4 text-center">
@@ -440,7 +440,7 @@ export default async function Home() {
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
               {/* Left Column: Interactive learning roadmap tracker (Sticky) */}
               <div className="space-y-8 lg:sticky lg:top-28 lg:col-span-4 lg:h-fit lg:self-start">
-                <div className="group relative overflow-hidden rounded-[2rem] border border-white/5 bg-[#0A0A15]/60 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-cyan-500/20 md:p-8">
+                <div className="group bg-surface/60 relative overflow-hidden rounded-[2rem] border border-white/5 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-cyan-500/20 md:p-8">
                   {/* Subtle background glow */}
                   <div className="pointer-events-none absolute -top-12 -left-12 size-40 rounded-full bg-cyan-500/10 blur-[60px]" />
                   <div className="pointer-events-none absolute -right-12 -bottom-12 size-40 rounded-full bg-blue-500/10 blur-[60px]" />
@@ -469,7 +469,7 @@ export default async function Home() {
                         >
                           {/* Indicator Dot */}
                           <div
-                            className={`absolute top-1 -left-6.5 size-3 rounded-full border border-[#05050A] transition-all duration-300 group-hover/step:scale-125 ${idx === 0 ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]' : ''} ${idx === 1 ? 'bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.6)]' : ''} ${idx === 2 ? 'bg-orange-500 shadow-[0_0_8px_rgba(245,158,11,0.6)]' : ''} ${idx === 3 ? 'bg-violet-500 shadow-[0_0_8px_rgba(139,92,246,0.6)]' : ''} ${idx === 4 ? 'bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.6)]' : ''} `}
+                            className={`border-background absolute top-1 -left-6.5 size-3 rounded-full border transition-all duration-300 group-hover/step:scale-125 ${idx === 0 ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]' : ''} ${idx === 1 ? 'bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.6)]' : ''} ${idx === 2 ? 'bg-orange-500 shadow-[0_0_8px_rgba(245,158,11,0.6)]' : ''} ${idx === 3 ? 'bg-violet-500 shadow-[0_0_8px_rgba(139,92,246,0.6)]' : ''} ${idx === 4 ? 'bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.6)]' : ''} `}
                           />
 
                           <div className="flex flex-col">
@@ -509,7 +509,7 @@ export default async function Home() {
                   return (
                     <div
                       key={idx}
-                      className={`group relative overflow-hidden rounded-[1.8rem] border border-white/5 bg-[#0C0C16]/50 p-5 shadow-xl backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:bg-[#0E0E22]/80 md:p-6 ${item.styles.hoverBorder}`}
+                      className={`group bg-surface/50 hover:bg-surface-raised/80 relative overflow-hidden rounded-[1.8rem] border border-white/5 p-5 shadow-xl backdrop-blur-md transition-all duration-500 hover:-translate-y-1 md:p-6 ${item.styles.hoverBorder}`}
                     >
                       {/* Interactive glowing background element */}
                       <div
@@ -569,7 +569,7 @@ export default async function Home() {
             <div className="mt-16 text-center">
               <Link
                 href="/guitar-classes-with-shuvam#pricing"
-                className="group font-heading inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 px-8 py-4 text-xs font-bold text-white shadow-lg shadow-cyan-500/10 transition-all hover:scale-105 hover:shadow-cyan-500/20 active:scale-95 sm:text-sm"
+                className="group font-heading text-fixed-white inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 px-8 py-4 text-xs font-bold shadow-lg shadow-cyan-500/10 transition-all hover:scale-105 hover:shadow-cyan-500/20 active:scale-95 sm:text-sm"
               >
                 Explore Course Packages &amp; Pricing
                 <LuArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -582,7 +582,7 @@ export default async function Home() {
           Google Reviews Infinite CSS Marquee Section
         ======================================================================= */}
         <section
-          className="relative w-full overflow-hidden border-t border-amber-500/10 bg-[#05050A] py-16 md:py-24"
+          className="bg-background relative w-full overflow-hidden border-t border-amber-500/10 py-16 md:py-24"
           id="reviews"
         >
           <div className="pointer-events-none absolute inset-0 z-0">
@@ -614,7 +614,7 @@ export default async function Home() {
         {/* ==========================================================
           6. MUSIC VIDEOS CAROUSEL
          ========================================================== */}
-        <section className="relative z-10 border-t border-white/5 bg-[#07070F]/30 py-20 md:py-28">
+        <section className="bg-surface-card/30 light:bg-transparent relative z-10 border-t border-white/5 py-20 md:py-28">
           <div className="site-container">
             <div className="mb-12 space-y-3 text-center">
               <div className="font-heading text-sm font-bold tracking-[0.15em] text-cyan-400 uppercase">
@@ -634,7 +634,7 @@ export default async function Home() {
                 {videos.map((vid) => (
                   <div
                     key={vid.id}
-                    className="group w-85 shrink-0 snap-center overflow-hidden rounded-2xl border border-white/10 bg-[#0f0f1b]/70 shadow-lg backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/20"
+                    className="group bg-surface-raised/70 w-85 shrink-0 snap-center overflow-hidden rounded-2xl border border-white/10 shadow-lg backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/20"
                   >
                     <div className="relative aspect-video w-full overflow-hidden bg-black/40">
                       <YouTubeFacade videoId={vid.id} />
@@ -657,7 +657,7 @@ export default async function Home() {
         {/* ==========================================================
           7. STUDENT PERFORMANCE VIDEOS CAROUSEL
          ========================================================== */}
-        <section className="relative z-10 bg-[#05050A] py-20 md:py-28">
+        <section className="bg-background relative z-10 py-20 md:py-28">
           <div className="site-container">
             <div className="mb-12 space-y-3 text-center">
               <div className="font-heading text-sm font-bold tracking-[0.15em] text-violet-400 uppercase">
@@ -676,7 +676,7 @@ export default async function Home() {
               <SliderGallery itemWidth={220} autoScroll={true}>
                 {studentVideos.map((videoId) => (
                   <div key={videoId} className="w-55 shrink-0 snap-center">
-                    <div className="relative aspect-9/16 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#131320] shadow-md">
+                    <div className="bg-surface-hover relative aspect-9/16 w-full overflow-hidden rounded-2xl border border-white/10 shadow-md">
                       <YouTubeFacade videoId={videoId} />
                     </div>
                   </div>
@@ -690,7 +690,7 @@ export default async function Home() {
           9. LATEST ARTICLES SECTION (Drawn dynamically from BLOG_POSTS)
          ========================================================== */}
         {latestPosts.length > 0 && (
-          <section className="relative z-10 bg-[#05050A] py-20 md:py-28">
+          <section className="bg-background relative z-10 py-20 md:py-28">
             <div className="site-container">
               <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div className="max-w-xl space-y-4">
@@ -728,7 +728,7 @@ export default async function Home() {
         {/* ==========================================================
           13. FOOTER CTA CALLOUT
          ========================================================== */}
-        <section className="relative z-10 border-t border-white/5 bg-[#07070F]/50 py-16 md:py-24">
+        <section className="bg-surface-card/50 light:bg-transparent relative z-10 border-t border-white/5 py-16 md:py-24">
           <div className="mx-auto w-full max-w-3xl space-y-6 px-5 text-center">
             <span className="font-serif text-3xl leading-none text-gray-500 select-none">
               &ldquo;

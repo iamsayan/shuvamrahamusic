@@ -15,7 +15,7 @@ export default function ReviewsMarquee({ reviews }: { reviews: Review[] }) {
 
     return (
       <>
-        <div className="group relative z-10 flex w-full flex-col gap-6 overflow-hidden">
+        <div className="group relative z-10 -my-4 flex w-full flex-col gap-6 overflow-hidden py-4">
           {/* Top Row (Scrolls Left) */}
           <div className="flex w-max animate-[scroll-left_40s_linear_infinite] gap-6 px-4 group-hover:[animation-play-state:paused]">
             {[...topRowReviews, ...topRowReviews].map((review, idx) => (
@@ -31,8 +31,8 @@ export default function ReviewsMarquee({ reviews }: { reviews: Review[] }) {
           </div>
 
           {/* Gradient Fades for Smooth Edges */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-24 bg-linear-to-r from-[#05050A] to-transparent sm:w-40" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-24 bg-linear-to-l from-[#05050A] to-transparent sm:w-40" />
+          <div className="from-background pointer-events-none absolute inset-y-0 left-0 z-20 w-24 bg-linear-to-r to-transparent sm:w-40" />
+          <div className="from-background pointer-events-none absolute inset-y-0 right-0 z-20 w-24 bg-linear-to-l to-transparent sm:w-40" />
         </div>
 
         {/* View GMB Reviews Button */}
@@ -96,7 +96,7 @@ export default function ReviewsMarquee({ reviews }: { reviews: Review[] }) {
             href="https://maps.app.goo.gl/sYFmaYbfmikB9MRb7"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full bg-linear-to-r from-amber-500 to-orange-500 px-6 py-3.5 text-sm font-black tracking-wide text-white shadow-lg shadow-amber-500/10 transition-all hover:scale-105 hover:from-amber-600 hover:to-orange-600 active:scale-95"
+            className="text-fixed-white inline-flex items-center gap-2.5 rounded-full bg-linear-to-r from-amber-500 to-orange-500 px-6 py-3.5 text-sm font-black tracking-wide shadow-lg shadow-amber-500/10 transition-all hover:scale-105 hover:from-amber-600 hover:to-orange-600 active:scale-95"
           >
             <span>Browse Verified Reviews on Google</span>
             <span>→</span>

@@ -521,7 +521,7 @@ export default function PerformanceHighlightsClient({
           {/* Right Column Stack: Details Cards - 1 Column wide */}
           <div className="flex flex-col gap-6 lg:col-span-2">
             {/* Strong Regional Hubs */}
-            <div className="group relative overflow-hidden rounded-[2rem] border border-white/5 bg-[#0A0A16]/60 p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-cyan-500/20">
+            <div className="group bg-surface/60 relative overflow-hidden rounded-[2rem] border border-white/5 p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-cyan-500/20">
               <div className="pointer-events-none absolute -top-10 -left-10 size-32 rounded-full bg-cyan-500/5 blur-2xl" />
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -544,7 +544,7 @@ export default function PerformanceHighlightsClient({
             </div>
 
             {/* Interstate Touring */}
-            <div className="group relative overflow-hidden rounded-[2rem] border border-white/5 bg-[#0A0A16]/60 p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-violet-500/20">
+            <div className="group bg-surface/60 relative overflow-hidden rounded-[2rem] border border-white/5 p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-violet-500/20">
               <div className="pointer-events-none absolute -top-10 -left-10 size-32 rounded-full bg-violet-500/5 blur-2xl" />
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -567,7 +567,7 @@ export default function PerformanceHighlightsClient({
             </div>
 
             {/* International Tours */}
-            <div className="group relative overflow-hidden rounded-[2rem] border border-white/5 bg-[#0A0A16]/60 p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-emerald-500/20">
+            <div className="group bg-surface/60 relative overflow-hidden rounded-[2rem] border border-white/5 p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-emerald-500/20">
               <div className="pointer-events-none absolute -top-10 -left-10 size-32 rounded-full bg-emerald-500/5 blur-2xl" />
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -688,7 +688,7 @@ export default function PerformanceHighlightsClient({
               return (
                 <div
                   key={idx}
-                  className="group relative overflow-hidden rounded-2xl border border-white/5 bg-[#0A0A15]/40 p-6 backdrop-blur-md transition-all duration-300 hover:border-cyan-500/20 hover:bg-[#0E0E22]/60"
+                  className="group bg-surface/40 hover:bg-surface-raised/60 relative overflow-hidden rounded-2xl border border-white/5 p-6 backdrop-blur-md transition-all duration-300 hover:border-cyan-500/20"
                 >
                   <div className="flex items-start gap-4">
                     <div
@@ -762,7 +762,7 @@ export default function PerformanceHighlightsClient({
         </div>
 
         {/* Filters Bar: Search & Artist Select Filters */}
-        <div className="grid grid-cols-1 gap-4 rounded-full border border-white/5 bg-[#080812]/50 p-4.5 backdrop-blur-3xl md:grid-cols-3">
+        <div className="bg-surface-card/50 grid grid-cols-1 gap-4 rounded-full border border-white/5 p-4.5 backdrop-blur-3xl md:grid-cols-3">
           {/* Search Input */}
           <div className="relative md:col-span-2">
             <div className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-gray-500">
@@ -794,14 +794,14 @@ export default function PerformanceHighlightsClient({
               onChange={(e) => setSelectedArtistFilter(e.target.value)}
               className="w-full appearance-none rounded-full border border-white/10 bg-white/2 px-4 py-2.5 text-xs text-white transition-all duration-300 outline-none focus:border-cyan-500/50 focus:bg-white/4"
             >
-              <option value="All" className="bg-[#05050A] text-gray-300">
+              <option value="All" className="bg-background text-gray-300">
                 Filter by Collaborator: All
               </option>
               {timelineArtists.map((artistName) => (
                 <option
                   key={artistName}
                   value={artistName}
-                  className="bg-[#05050A] text-gray-300"
+                  className="bg-background text-gray-300"
                 >
                   {artistName}
                 </option>
@@ -815,7 +815,7 @@ export default function PerformanceHighlightsClient({
 
         {/* Vertical Timeline Lists */}
         {filteredShows.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/5 bg-[#080812]/30 py-16 text-center">
+          <div className="bg-surface-card/30 flex flex-col items-center justify-center rounded-2xl border border-white/5 py-16 text-center">
             <LuSearch className="mb-3 size-8 animate-pulse text-gray-600" />
             <p className="text-sm text-gray-500">
               No performances match your current search options.
@@ -828,7 +828,7 @@ export default function PerformanceHighlightsClient({
               return (
                 <div
                   key={idx}
-                  className="group relative flex flex-col gap-2 rounded-2xl border border-white/3 bg-white/1 p-4.5 transition-all duration-300 hover:border-cyan-500/15 hover:bg-[#0E0E22]/30"
+                  className="group hover:bg-surface-raised/30 relative flex flex-col gap-2 rounded-2xl border border-white/3 bg-white/1 p-4.5 transition-all duration-300 hover:border-cyan-500/15"
                 >
                   {/* Timeline Dot */}
                   <div className="absolute top-[22px] -left-[31px] flex size-2 items-center justify-center rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.7)] transition-transform duration-300 group-hover:scale-125" />
@@ -868,7 +868,7 @@ export default function PerformanceHighlightsClient({
       {/* ==========================================
             SECTION 6: CTA CALL
            ========================================== */}
-      <div className="group relative overflow-hidden rounded-[2.5rem] border border-white/4 bg-[#0A0A15]/60 p-8 text-center shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-cyan-500/20 sm:p-10">
+      <div className="group bg-surface/60 relative overflow-hidden rounded-[2.5rem] border border-white/4 p-8 text-center shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-cyan-500/20 sm:p-10">
         <div className="pointer-events-none absolute -top-20 -left-20 size-48 rounded-full bg-cyan-500/10 blur-[80px]" />
         <div className="pointer-events-none absolute -right-20 -bottom-20 size-48 rounded-full bg-violet-500/10 blur-[80px]" />
 
@@ -887,7 +887,7 @@ export default function PerformanceHighlightsClient({
               href="https://wa.me/918961369468?text=Hi%20Shuvam,%20I%27m%20interested%20in%20booking%20you%20for%20a%20live%20show!"
               target="_blank"
               rel="noopener noreferrer"
-              className="group font-heading flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 px-6 py-3 text-xs font-bold text-white shadow-md transition-all hover:scale-105 active:scale-95 sm:text-sm"
+              className="group font-heading text-fixed-white flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 px-6 py-3 text-xs font-bold shadow-md transition-all hover:scale-105 active:scale-95 sm:text-sm"
             >
               Inquire via WhatsApp
             </a>

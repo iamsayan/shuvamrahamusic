@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { useSiteSettings } from '@/app/providers';
+import ThemeToggle from '@/components/theme-toggle';
 import { normalizeUrl } from '@/lib/utils';
 
 import { LuArrowRight, LuChevronDown, LuPhone } from 'react-icons/lu';
@@ -65,9 +66,9 @@ export default function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 flex flex-col transition-all duration-300 ease-out ${
         isMobileMenuOpen
-          ? 'h-screen bg-[#020205]/98 py-2 backdrop-blur-3xl md:py-3.5'
+          ? 'bg-background-deep/98 h-screen py-2 backdrop-blur-3xl md:py-3.5'
           : isScrolled
-            ? 'border-b border-white/10 bg-[#020205]/75 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-xl md:py-1.5'
+            ? 'bg-background-deep/75 border-b border-white/10 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)] light:shadow-[0_10px_30px_rgba(0,0,0,0.06)] backdrop-blur-xl md:py-1.5'
             : 'border-b border-transparent bg-transparent py-2 md:py-3.5'
       }`}
     >
@@ -85,7 +86,7 @@ export default function Header() {
               alt="Shuvam Raha Logo"
               width={65}
               height={40}
-              className="-mt-2 h-9 md:h-11 w-auto object-contain"
+              className="light:invert -mt-2 h-9 w-auto object-contain md:h-11"
               loading="eager"
             />
           </Link>
@@ -126,7 +127,7 @@ export default function Header() {
 
                         {/* Dropdown triggered only by Chevron hover */}
                         <div className="invisible absolute top-full left-1/2 z-50 -translate-x-1/2 translate-y-3 pt-3 opacity-0 transition-all duration-300 ease-out group-hover/chevron:visible group-hover/chevron:opacity-100">
-                          <div className="flex min-w-37.5 flex-col rounded-2xl border border-white/10 bg-[#0a0a0f]/95 p-1.5 shadow-[0_20px_40px_rgba(0,0,0,0.5)] backdrop-blur-2xl">
+                          <div className="bg-surface/95 flex min-w-37.5 flex-col rounded-2xl border border-white/10 p-1.5 shadow-[0_20px_40px_rgba(0,0,0,0.5)] backdrop-blur-2xl">
                             {link.children
                               .filter((sub) => sub.active)
                               .map((sub, sIdx) => {
@@ -198,7 +199,7 @@ export default function Header() {
                     {/* Dropdown for Desktop */}
                     {link.children && link.children.length > 0 && (
                       <div className="invisible absolute top-full left-1/2 z-50 -translate-x-1/2 translate-y-3 pt-3 opacity-0 transition-all duration-300 ease-out group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                        <div className="flex min-w-37.5 flex-col rounded-2xl border border-white/10 bg-[#0a0a0f]/95 p-1.5 shadow-[0_20px_40px_rgba(0,0,0,0.5)] backdrop-blur-2xl">
+                        <div className="bg-surface/95 flex min-w-37.5 flex-col rounded-2xl border border-white/10 p-1.5 shadow-[0_20px_40px_rgba(0,0,0,0.5)] backdrop-blur-2xl">
                           {link.children
                             .filter((sub) => sub.active)
                             .map((sub, sIdx) => {
@@ -228,10 +229,11 @@ export default function Header() {
           )}
 
           {/* CTA & Mobile Toggle */}
-          <div className="relative z-50 flex items-center gap-4">
+          <div className="relative z-50 flex items-center gap-3 sm:gap-4">
+            <ThemeToggle />
             <a
               href="tel:+918961369468"
-              className="inline-flex size-9 items-center justify-center gap-1.5 rounded-full bg-white text-sm text-[#05050A] shadow-[0_4px_15px_rgba(255,255,255,0.15)] transition-all duration-300 hover:scale-105 hover:bg-gray-200 hover:shadow-[0_4px_25px_rgba(255,255,255,0.3)] active:scale-95 sm:h-auto sm:w-auto sm:px-6 sm:py-2 sm:font-black"
+              className="text-background inline-flex size-9 items-center justify-center gap-1.5 rounded-full bg-white text-sm shadow-[0_4px_15px_rgba(255,255,255,0.15)] transition-all duration-300 hover:scale-105 hover:bg-gray-200 hover:shadow-[0_4px_25px_rgba(255,255,255,0.3)] active:scale-95 sm:h-auto sm:w-auto sm:px-6 sm:py-2 sm:font-black"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               <LuPhone className="size-4 sm:h-3 sm:w-3" />

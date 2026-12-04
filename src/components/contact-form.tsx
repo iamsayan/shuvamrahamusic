@@ -188,31 +188,31 @@ export default function ContactForm() {
           >
             <option
               value="Guitar Classes Enrollment"
-              className="bg-[#05050A] text-gray-300"
+              className="bg-background text-gray-300"
             >
               Guitar Classes Enrollment
             </option>
             <option
               value="General Query"
-              className="bg-[#05050A] text-gray-300"
+              className="bg-background text-gray-300"
             >
               General Inquiry
             </option>
             <option
               value="Live Gig / Booking"
-              className="bg-[#05050A] text-gray-300"
+              className="bg-background text-gray-300"
             >
               Live Gig / Performance Booking
             </option>
             <option
               value="Collaborations / Projects"
-              className="bg-[#05050A] text-gray-300"
+              className="bg-background text-gray-300"
             >
               Collaborations & Session Work
             </option>
             <option
               value="Billing / Payment Help"
-              className="bg-[#05050A] text-gray-300"
+              className="bg-background text-gray-300"
             >
               Billing / Payment Support
             </option>
@@ -254,7 +254,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="font-heading flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-linear-to-r from-cyan-500 to-blue-600 py-3 text-xs font-bold text-white shadow-md transition-all hover:scale-[1.01] hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] active:scale-95 disabled:pointer-events-none disabled:opacity-50 sm:text-sm"
+        className="font-heading text-fixed-white flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-linear-to-r from-cyan-500 to-blue-600 py-3 text-xs font-bold shadow-md transition-all hover:scale-[1.01] hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] active:scale-95 disabled:pointer-events-none disabled:opacity-50 sm:text-sm"
       >
         {isPending ? (
           <>

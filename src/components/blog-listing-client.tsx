@@ -223,7 +223,7 @@ export default function BlogListingClient({
 
           {/* Autocomplete Dropdown */}
           {showSuggestions && suggestions.length > 0 && (
-            <div className="absolute top-full left-0 z-50 mt-2.5 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A15]/95 p-1.5 shadow-2xl backdrop-blur-3xl">
+            <div className="bg-surface/95 absolute top-full left-0 z-50 mt-2.5 w-full overflow-hidden rounded-2xl border border-white/10 p-1.5 shadow-2xl backdrop-blur-3xl">
               <div className="px-3 py-1.5 text-[9px] font-black tracking-widest text-gray-500 uppercase">
                 Suggestions
               </div>
@@ -259,7 +259,7 @@ export default function BlogListingClient({
     >
       {/* If no articles found */}
       {posts.length === 0 && (
-        <div className="flex flex-col items-center justify-center rounded-[2.5rem] border border-white/10 bg-[#07070F]/85 p-12 text-center backdrop-blur-3xl md:p-20">
+        <div className="bg-surface-card/85 flex flex-col items-center justify-center rounded-[2.5rem] border border-white/10 p-12 text-center backdrop-blur-3xl md:p-20">
           <LuBookOpen className="mb-6 size-12 animate-pulse text-gray-600" />
           <h3 className="font-heading text-lg font-bold text-white sm:text-xl">
             No Articles Found
@@ -289,7 +289,7 @@ export default function BlogListingClient({
             Featured Article
           </span>
           <div
-            className={`group relative flex flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-[#07070F]/80 shadow-2xl backdrop-blur-3xl transition-all duration-500 lg:flex-row lg:h-[500px] hover:${primaryTheme.border} hover:shadow-[0_40px_80px_rgba(0,0,0,0.6)]`}
+            className={`group bg-surface-card/80 relative flex flex-col overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl backdrop-blur-3xl transition-all duration-500 lg:h-[500px] lg:flex-row hover:${primaryTheme.border} hover:shadow-[0_40px_80px_rgba(0,0,0,0.6)]`}
           >
             {/* Glowing Top Accent Strip */}
             <div
@@ -297,17 +297,17 @@ export default function BlogListingClient({
             />
 
             {/* Cover Image */}
-            <div className="relative aspect-video w-full overflow-hidden lg:aspect-auto lg:w-[50%] lg:h-full">
+            <div className="relative aspect-video w-full overflow-hidden lg:aspect-auto lg:h-full lg:w-[50%]">
               <CockpitImage
                 asset={featuredPost.coverImage}
                 className="object-cover transition-transform duration-[1500ms] group-hover:scale-[1.03]"
                 fill
               />
-              <div className="absolute inset-0 bg-linear-to-t from-[#020205] via-transparent to-transparent opacity-80 lg:hidden" />
+              <div className="from-background-deep absolute inset-0 bg-linear-to-t via-transparent to-transparent opacity-80 lg:hidden" />
             </div>
 
             {/* Content Panel */}
-            <div className="relative flex flex-col justify-between p-6 sm:p-10 lg:w-[50%] lg:h-full">
+            <div className="relative flex flex-col justify-between p-6 sm:p-10 lg:h-full lg:w-[50%]">
               {/* Accent glow on hover */}
               <div
                 className={`pointer-events-none absolute -right-20 -bottom-20 rounded-full ${GLOW_COLORS[themeKey] || GLOW_COLORS['default']} size-56 opacity-0 blur-[60px] transition-opacity duration-700 group-hover:opacity-100`}
@@ -362,7 +362,7 @@ export default function BlogListingClient({
                     <span className="block text-xs font-black tracking-wide text-white uppercase">
                       {featuredPost.author.name}
                     </span>
-                    <span className="flex items-center gap-1.5 text-[9px] font-bold text-gray-500 uppercase mt-0.5">
+                    <span className="mt-0.5 flex items-center gap-1.5 text-[9px] font-bold text-gray-500 uppercase">
                       <span>{featuredPost.date}</span>
                       {featuredPost.readTime && (
                         <>
@@ -466,7 +466,7 @@ export default function BlogListingClient({
       )}
 
       {/* CTA Section Card (Matching design cards of the site) */}
-      <div className="group/card relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#07070F]/85 p-8 shadow-[0_40px_100px_rgba(0,0,0,0.6)] backdrop-blur-3xl transition-all duration-500 hover:border-cyan-500/20 sm:p-12">
+      <div className="group/card bg-surface-card/85 relative overflow-hidden rounded-[2.5rem] border border-white/10 p-8 shadow-[0_40px_100px_rgba(0,0,0,0.6)] backdrop-blur-3xl transition-all duration-500 hover:border-cyan-500/20 sm:p-12">
         {/* Glowing Top Accent Strip */}
         <div className="absolute top-0 left-0 h-1 w-full bg-linear-to-r from-cyan-500 via-blue-500 to-indigo-500 opacity-60" />
         <div className="pointer-events-none absolute -top-[40%] -right-[10%] size-75 rounded-full bg-cyan-600/10 blur-[100px]" />
@@ -492,7 +492,7 @@ export default function BlogListingClient({
           <div className="shrink-0">
             <Link
               href="https://calendly.com/shuvamraha10/intro-call"
-              className="group/btn font-heading relative inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 px-7 py-3.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] active:scale-95 sm:text-sm"
+              className="group/btn font-heading text-fixed-white relative inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 px-7 py-3.5 text-xs font-bold shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(6,182,212,0.4)] active:scale-95 sm:text-sm"
             >
               <LuPhone className="size-4" />
               Book Free Call

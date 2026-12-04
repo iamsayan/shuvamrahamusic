@@ -81,9 +81,9 @@ export default function ProgramTabs({ classesData }: ProgramTabsProps) {
             <div className="flex flex-col items-center gap-8 lg:flex-row lg:gap-16">
               <div className="flex w-full justify-center lg:w-5/12">
                 <div className="group relative aspect-4/5 w-full max-w-[480px] rounded-[2rem] border border-white/10 bg-white/2 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-3xl lg:max-w-full">
-                  <div className="relative size-full overflow-hidden rounded-2xl bg-[#0a0a0f]">
+                  <div className="bg-surface relative size-full overflow-hidden rounded-2xl">
                     <CoachImageSlider images={classesData.coach_images} />
-                    <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#05050A] via-[#05050A]/20 to-transparent" />
+                    <div className="from-background via-background/20 pointer-events-none absolute inset-0 bg-linear-to-t to-transparent" />
                     <div className="absolute right-6 bottom-6 left-6">
                       <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 backdrop-blur-md">
                         <LuBadgeCheck className="size-4 text-blue-400" />
@@ -112,7 +112,7 @@ export default function ProgramTabs({ classesData }: ProgramTabsProps) {
                     return (
                       <div
                         key={idx}
-                        className={`group relative flex flex-col gap-4 overflow-hidden rounded-[1.8rem] border border-white/5 bg-[#0C0C16]/50 p-5 shadow-lg backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:bg-[#0E0E22]/80 hover:shadow-2xl sm:flex-row sm:items-start sm:gap-6 ${idx === 0 ? 'hover:border-rose-500/30' : ''} ${idx === 1 ? 'hover:border-amber-500/30' : ''} ${idx === 2 ? 'hover:border-emerald-500/30' : ''} ${idx === 3 ? 'hover:border-violet-500/30' : ''} `}
+                        className={`group bg-surface/50 hover:bg-surface-raised/80 relative flex flex-col gap-4 overflow-hidden rounded-[1.8rem] border border-white/5 p-5 shadow-lg backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:shadow-2xl sm:flex-row sm:items-start sm:gap-6 ${idx === 0 ? 'hover:border-rose-500/30' : ''} ${idx === 1 ? 'hover:border-amber-500/30' : ''} ${idx === 2 ? 'hover:border-emerald-500/30' : ''} ${idx === 3 ? 'hover:border-violet-500/30' : ''} `}
                       >
                         {/* Huge high-tech serial number on left */}
                         <div
@@ -157,7 +157,7 @@ export default function ProgramTabs({ classesData }: ProgramTabsProps) {
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
               {/* Left Column: Interactive learning roadmap tracker (Sticky) */}
               <div className="space-y-6 lg:sticky lg:top-28 lg:col-span-4 lg:h-fit lg:self-start">
-                <div className="group relative overflow-hidden rounded-[2rem] border border-white/5 bg-[#0C0C16]/60 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-indigo-500/20 md:p-8">
+                <div className="group bg-surface/60 relative overflow-hidden rounded-[2rem] border border-white/5 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-indigo-500/20 md:p-8">
                   {/* Subtle background glow */}
                   <div className="pointer-events-none absolute -top-12 -left-12 size-40 rounded-full bg-indigo-500/10 blur-[60px]" />
                   <div className="pointer-events-none absolute -right-12 -bottom-12 size-40 rounded-full bg-blue-500/10 blur-[60px]" />
@@ -186,7 +186,7 @@ export default function ProgramTabs({ classesData }: ProgramTabsProps) {
                         >
                           {/* Indicator Dot */}
                           <div
-                            className={`absolute top-1 -left-6.5 size-3 rounded-full border border-[#05050A] transition-all duration-300 group-hover/step:scale-125 ${
+                            className={`border-background absolute top-1 -left-6.5 size-3 rounded-full border transition-all duration-300 group-hover/step:scale-125 ${
                               idx === 0
                                 ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]'
                                 : ''

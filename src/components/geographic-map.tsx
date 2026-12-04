@@ -218,7 +218,7 @@ export default function GeographicMap({ locations = [] }: GeographicMapProps) {
     .filter(Boolean) as Pin[];
 
   return (
-    <div className="group relative flex min-h-[400px] w-full flex-col justify-between overflow-hidden rounded-[2rem] border border-white/5 bg-[#0A0A16]/60 p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-cyan-500/20">
+    <div className="group bg-surface/60 relative flex min-h-[400px] w-full flex-col justify-between overflow-hidden rounded-[2rem] border border-white/5 p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-cyan-500/20">
       <div className="pointer-events-none absolute -top-10 -left-10 size-32 rounded-full bg-cyan-500/5 blur-2xl" />
 
       <div className="relative z-10 mb-4 flex flex-col gap-1.5">
@@ -237,7 +237,7 @@ export default function GeographicMap({ locations = [] }: GeographicMapProps) {
       {/* Map Graphic Container */}
       <div className="relative flex min-h-[300px] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl border border-white/5 bg-black/40">
         {/* Legend indicator (placed outside scaled wrapper) */}
-        <div className="absolute bottom-4 left-4 z-30 flex flex-col gap-1 rounded-xl border border-white/5 bg-[#080812]/90 p-3 text-[9px] font-bold tracking-wider uppercase backdrop-blur-sm">
+        <div className="bg-surface-card/90 absolute bottom-4 left-4 z-30 flex flex-col gap-1 rounded-xl border border-white/5 p-3 text-[9px] font-bold tracking-wider uppercase backdrop-blur-sm">
           <div className="flex items-center gap-1.5">
             <span className="size-2 rounded-full bg-cyan-400" />
             <span className="text-[8px] text-gray-400 sm:text-[9px]">
@@ -312,7 +312,7 @@ export default function GeographicMap({ locations = [] }: GeographicMapProps) {
 
                 {/* Pin Tooltip */}
                 {isHovered && (
-                  <div className="animate-in fade-in slide-in-from-bottom-2 pointer-events-none absolute bottom-6 left-1/2 z-30 min-w-[130px] -translate-x-1/2 rounded-xl border border-cyan-500/30 bg-[#080812] px-3 py-1.5 text-left text-white shadow-2xl backdrop-blur-md duration-200">
+                  <div className="animate-in fade-in slide-in-from-bottom-2 bg-surface-card pointer-events-none absolute bottom-6 left-1/2 z-30 min-w-[130px] -translate-x-1/2 rounded-xl border border-cyan-500/30 px-3 py-1.5 text-left text-white shadow-2xl backdrop-blur-md duration-200">
                     <p className="font-heading text-[10px] leading-tight font-extrabold whitespace-nowrap text-cyan-400 uppercase">
                       {pin.name}
                     </p>

@@ -204,7 +204,7 @@ export default function BiographyPage() {
                   className="size-full object-cover opacity-90 transition-transform duration-1500 group-hover:scale-105"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-[#020205]/80 via-transparent to-transparent opacity-60" />
+                <div className="from-background-deep/80 absolute inset-0 bg-linear-to-t via-transparent to-transparent opacity-60" />
               </div>
             </div>
 
@@ -295,7 +295,7 @@ export default function BiographyPage() {
                 return (
                   <div
                     key={idx}
-                    className="group relative overflow-hidden rounded-2xl border border-white/5 bg-linear-to-br from-white/3 to-white/1 p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-cyan-500/30 hover:bg-[#0E0E22]/80 hover:shadow-[0_20px_40px_rgba(6,182,212,0.1)]"
+                    className="group hover:bg-surface-raised/80 relative overflow-hidden rounded-2xl border border-white/5 bg-linear-to-br from-white/3 to-white/1 p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-cyan-500/30 hover:shadow-[0_20px_40px_rgba(6,182,212,0.1)]"
                   >
                     {/* Faint premium index number */}
                     <span className="font-heading absolute top-2 right-4 text-4xl font-black text-white/2 transition-colors duration-500 select-none group-hover:text-white/6">
@@ -439,7 +439,7 @@ export default function BiographyPage() {
               {videos.map((vid) => (
                 <div
                   key={vid.id}
-                  className="group relative overflow-hidden rounded-3xl border border-white/6 bg-[#0A0A15]/60 shadow-[0_10px_30px_rgba(0,0,0,0.3)] backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-cyan-500/30 hover:bg-[#0E0E22]/80 hover:shadow-[0_20px_40px_rgba(6,182,212,0.12)]"
+                  className="group bg-surface/60 hover:bg-surface-raised/80 relative overflow-hidden rounded-3xl border border-white/6 shadow-[0_10px_30px_rgba(0,0,0,0.3)] backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-cyan-500/30 hover:shadow-[0_20px_40px_rgba(6,182,212,0.12)]"
                 >
                   {/* Glow overlay inside card */}
                   <div className="pointer-events-none absolute -right-20 -bottom-20 size-40 rounded-full bg-cyan-500/0 blur-2xl transition-all duration-500 group-hover:bg-cyan-500/5" />
@@ -562,7 +562,7 @@ export default function BiographyPage() {
           {/* ==========================================
               SECTION 10: CTA & FOOTPRINT
              ========================================== */}
-          <div className="group relative overflow-hidden rounded-[2.5rem] border border-white/4 bg-[#0A0A15]/60 p-8 text-center shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-cyan-500/20 sm:p-10">
+          <div className="group bg-surface/60 relative overflow-hidden rounded-[2.5rem] border border-white/4 p-8 text-center shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-cyan-500/20 sm:p-10">
             <div className="pointer-events-none absolute -top-20 -left-20 size-48 rounded-full bg-cyan-500/10 blur-[80px]" />
             <div className="pointer-events-none absolute -right-20 -bottom-20 size-48 rounded-full bg-violet-500/10 blur-[80px]" />
 
@@ -582,7 +582,7 @@ export default function BiographyPage() {
                   href="https://calendly.com/shuvamraha10/intro-call"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group font-heading flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 px-6 py-3 text-xs font-bold text-white shadow-md transition-all hover:scale-105 active:scale-95 sm:text-sm"
+                  className="group font-heading text-fixed-white flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-500 to-blue-600 px-6 py-3 text-xs font-bold shadow-md transition-all hover:scale-105 active:scale-95 sm:text-sm"
                 >
                   Book a Consultation Call
                 </a>
@@ -670,7 +670,7 @@ export default function BiographyPage() {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`flex items-center justify-center rounded-full border border-white/10 bg-[#070710] text-gray-400 transition-all duration-300 ${social.color} size-10`}
+                        className={`bg-surface-card flex items-center justify-center rounded-full border border-white/10 text-gray-400 transition-all duration-300 ${social.color} size-10`}
                         title={social.name}
                       >
                         <SocialIcon className="size-4" />
